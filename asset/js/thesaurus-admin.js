@@ -23,11 +23,14 @@ $( function() {
      * Adapted from jstree-plugins.
      */
     $.jstree.plugins.displayElements = function(options, parent) {
-        // The url of the concepts is built by the server, so the routes and the
-        // base path are always right.
+        // The url of each node is built by the server, so the route (concept or
+        // item) and the base path are always right.
         const conceptUrl = $('#jstree').data('concept-url');
-        const urlConcept = function (id, action) {
-            return conceptUrl + '/' + id + (action ? '/' + action : '');
+        const urlConcept = function (nodeObj, action) {
+            const url = (nodeObj.a_attr && nodeObj.a_attr.href && nodeObj.a_attr.href !== '#')
+                ? nodeObj.a_attr.href
+                : conceptUrl + '/' + nodeObj.id;
+            return url + (action ? '/' + action : '');
         };
         // Use a <i> instead of a <a> because inside a <a>.
         var editIcon = $('<i>', {
@@ -49,7 +52,7 @@ $( function() {
                     var icon = $(e.currentTarget);
                     var nodeObj = this.get_node(icon.closest('.jstree-node'));
                     var action = icon.hasClass('jstree-editlink') ? 'edit' : null;
-                    window.open(urlConcept(nodeObj.id, action), '_blank');
+                    window.open(urlConcept(nodeObj, action), '_blank');
                 }
             );
         };

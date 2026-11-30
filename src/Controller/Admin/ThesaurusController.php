@@ -198,11 +198,17 @@ class ThesaurusController extends ItemController
             ));
         }
 
-        // Link each node to the page of the concept.
+        // Link each node to the page of the concept, that may be an item when
+        // the thesaurus is not converted.
         $tree = $thesaurus->jsFlatTree();
+        $conceptIds = $tree
+            ? $this->api()->search('concepts', ['id' => array_column($tree, 'id')], ['returnScalar' => 'id'])->getContent()
+            : [];
         foreach ($tree as &$element) {
             $element['a_attr'] = [
-                'href' => $this->url()->fromRoute('admin/concept/id', ['id' => $element['id']]),
+                'href' => isset($conceptIds[$element['id']])
+                    ? $this->url()->fromRoute('admin/concept/id', ['id' => $element['id']])
+                    : $this->url()->fromRoute('admin/id', ['controller' => 'item', 'id' => $element['id']]),
             ];
         }
         unset($element);
