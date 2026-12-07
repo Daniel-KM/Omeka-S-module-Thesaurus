@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
-"PO-Revision-Date: 2026-12-07 10:01+0200\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
+"PO-Revision-Date: 2026-12-07 00:00+0000\n"
 "Last-Translator: Matti Lassila <matti.lassila@gmail.com>\n"
 "Language-Team: \n"
 "Language: fi_FI\n"
@@ -38,43 +38,75 @@ msgstr "VAROITUS"
 
 #: Module.php:102
 #, php-format
-msgid "%d concepts still exist. They are a specific resource, so they cannot be kept once the module is removed: choose to convert them into items or to delete them."
-msgstr "%d käsitettä on edelleen olemassa. Ne ovat erillisiä resursseja, joten niitä ei voida säilyttää lisäosan poistamisen jälkeen: valitse, muunnetaanko ne kohteiksi vai poistetaanko ne."
+msgid ""
+"%d concepts still exist. They are a specific resource, so they cannot be "
+"kept once the module is removed: choose to convert them into items or to "
+"delete them."
+msgstr ""
+"%d käsitettä on edelleen olemassa. Ne ovat erillisiä resursseja, joten niitä "
+"ei voida säilyttää lisäosan poistamisen jälkeen: valitse, muunnetaanko ne "
+"kohteiksi vai poistetaanko ne."
 
 #: Module.php:107
-msgid "Convert the concepts back into items. The values that point to them are kept, but the thesaurus structure is lost."
-msgstr "Muunna käsitteet takaisin kohteiksi. Niihin viittaavat arvot säilytetään, mutta tesauruksen rakenne menetetään."
+msgid ""
+"Convert the concepts back into items. The values that point to them are "
+"kept, but the thesaurus structure is lost."
+msgstr ""
+"Muunna käsitteet takaisin kohteiksi. Niihin viittaavat arvot säilytetään, "
+"mutta tesauruksen rakenne menetetään."
 
 #: Module.php:110
-msgid "Delete all the concepts, with their values and the values that point to them."
+msgid ""
+"Delete all the concepts, with their values and the values that point to them."
 msgstr "Poista kaikki käsitteet, niiden arvot ja niihin viittaavat arvot."
 
 #: Module.php:232
 #, php-format
-msgid "This item is a thesaurus scheme with %d concepts. A concept cannot exist without its scheme."
-msgstr "Tämä kohde on tesauruksen käsitejärjestelmä, jossa on %d käsitettä. Käsite ei voi olla olemassa ilman käsitejärjestelmäänsä."
+msgid ""
+"This item is a thesaurus scheme with %d concepts. A concept cannot exist "
+"without its scheme."
+msgstr ""
+"Tämä kohde on tesauruksen käsitejärjestelmä, jossa on %d käsitettä. Käsite "
+"ei voi olla olemassa ilman käsitejärjestelmäänsä."
 
 #: Module.php:237
-msgid "Delete the concepts, with their values and the values that point to them."
+msgid ""
+"Delete the concepts, with their values and the values that point to them."
 msgstr "Poista käsitteet, niiden arvot ja niihin viittaavat arvot."
 
 #: Module.php:240
-msgid "Convert the concepts into items. The values that point to them are kept, but the thesaurus structure is lost."
-msgstr "Muunna käsitteet kohteiksi. Niihin viittaavat arvot säilytetään, mutta tesauruksen rakenne menetetään."
+msgid ""
+"Convert the concepts into items. The values that point to them are kept, but "
+"the thesaurus structure is lost."
+msgstr ""
+"Muunna käsitteet kohteiksi. Niihin viittaavat arvot säilytetään, mutta "
+"tesauruksen rakenne menetetään."
 
 #: Module.php:1272
 msgid "is"
 msgstr "on"
 
-#: src/Controller/Admin/ThesaurusController.php:577
-msgid "The current data are kept and completed by the last backup of each thesaurus: only the missing rows and the data types unchanged since the conversion are restored. Backups: {list}."
-msgstr "Nykyiset tiedot säilytetään ja niitä täydennetään kunkin tesauruksen viimeisimmästä varmuuskopiosta: vain puuttuvat rivit ja muunnoksen jälkeen muuttumattomina pysyneet tietotyypit palautetaan. Varmuuskopiot: {list}."
+#: src/Controller/Admin/ThesaurusController.php:648
+msgid ""
+"The current data are kept and completed by the last backup of each "
+"thesaurus: only the missing rows and the data types unchanged since the "
+"conversion are restored. Backups: {list}."
+msgstr ""
+"Nykyiset tiedot säilytetään ja niitä täydennetään kunkin tesauruksen "
+"viimeisimmästä varmuuskopiosta: vain puuttuvat rivit ja muunnoksen jälkeen "
+"muuttumattomina pysyneet tietotyypit palautetaan. Varmuuskopiot: {list}."
 
-#: src/Controller/Admin/ThesaurusController.php:580
-msgid "There is no backup: the assignments to item sets and sites and the data types of the values will not be restored."
-msgstr "Varmuuskopiota ei ole: kytkentöjä kohdejoukkoihin ja sivustoihin eikä arvojen tietotyyppejä palauteta."
+#: src/Controller/Admin/ThesaurusController.php:651
+msgid ""
+"There is no backup: the assignments to item sets and sites and the data "
+"types of the values will not be restored."
+msgstr ""
+"Varmuuskopiota ei ole: kytkentöjä kohdejoukkoihin ja sivustoihin eikä "
+"arvojen tietotyyppejä palauteta."
 
-#: src/DataType/Resource/Concept.php:53 view/common/data-type/resource-concept.phtml:20 view/thesaurus/admin/thesaurus/browse-concepts.phtml:21
+#: src/DataType/Resource/Concept.php:65
+#: view/common/data-type/resource-concept.phtml:20
+#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:21
 msgid "Concepts"
 msgstr "Käsitteet"
 
@@ -90,15 +122,18 @@ msgstr "Hae käsitettä"
 msgid "Browse the thesaurus"
 msgstr "Selaa tesaurusta"
 
-#: view/common/data-type/thesaurus.phtml:24 view/thesaurus/admin/thesaurus/structure.phtml:69
+#: view/common/data-type/thesaurus.phtml:24
+#: view/thesaurus/admin/thesaurus/structure.phtml:69
 msgid "Open all"
 msgstr "Avaa kaikki"
 
-#: view/common/data-type/thesaurus.phtml:25 view/thesaurus/admin/thesaurus/structure.phtml:69
+#: view/common/data-type/thesaurus.phtml:25
+#: view/thesaurus/admin/thesaurus/structure.phtml:69
 msgid "Close all"
 msgstr "Sulje kaikki"
 
-#: view/common/thesaurus-flat.phtml:40 view/common/thesaurus-list.phtml:47 view/common/thesaurus-single.phtml:37 view/common/thesaurus-tree.phtml:41
+#: view/common/thesaurus-flat.phtml:40 view/common/thesaurus-list.phtml:47
+#: view/common/thesaurus-single.phtml:37 view/common/thesaurus-tree.phtml:41
 msgid "No concept."
 msgstr "Ei käsitettä."
 
@@ -106,27 +141,52 @@ msgstr "Ei käsitettä."
 msgid "New concept"
 msgstr "Uusi käsite"
 
-#: view/thesaurus/admin/concept/add.phtml:30 view/thesaurus/admin/concept/edit.phtml:35 view/thesaurus/admin/concept/show.phtml:27 view/thesaurus/admin/thesaurus/browse-concepts.phtml:50 view/thesaurus/site/concept/show.phtml:36
+#: view/thesaurus/admin/concept/add.phtml:30
+#: view/thesaurus/admin/concept/edit.phtml:35
+#: view/thesaurus/admin/concept/show.phtml:27
+#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:50
+#: view/thesaurus/site/concept/show.phtml:36
 msgid "Concept"
 msgstr "Käsite"
 
-#: view/thesaurus/admin/concept/edit.phtml:43 view/thesaurus/admin/concept/edit.phtml:55 view/thesaurus/admin/concept/edit.phtml:60 view/thesaurus/admin/concept/show-details.phtml:49 view/thesaurus/admin/concept/show.phtml:22 view/thesaurus/admin/concept/show.phtml:64 view/thesaurus/admin/thesaurus/add.phtml:14 view/thesaurus/admin/thesaurus/browse.phtml:48 view/thesaurus/admin/thesaurus/convert.phtml:27 view/thesaurus/admin/thesaurus/edit.phtml:23 view/thesaurus/admin/thesaurus/flat.phtml:22 view/thesaurus/admin/thesaurus/structure.phtml:37 view/thesaurus/admin/thesaurus/update-concepts.phtml:19
+#: view/thesaurus/admin/concept/edit.phtml:43
+#: view/thesaurus/admin/concept/edit.phtml:55
+#: view/thesaurus/admin/concept/edit.phtml:60
+#: view/thesaurus/admin/concept/show-details.phtml:49
+#: view/thesaurus/admin/concept/show.phtml:22
+#: view/thesaurus/admin/concept/show.phtml:64
+#: view/thesaurus/admin/thesaurus/add.phtml:14
+#: view/thesaurus/admin/thesaurus/browse.phtml:48
+#: view/thesaurus/admin/thesaurus/convert.phtml:27
+#: view/thesaurus/admin/thesaurus/edit.phtml:23
+#: view/thesaurus/admin/thesaurus/flat.phtml:22
+#: view/thesaurus/admin/thesaurus/structure.phtml:37
+#: view/thesaurus/admin/thesaurus/update-concepts.phtml:19
 msgid "Thesaurus"
 msgstr "Tesaurus"
 
 #: view/thesaurus/admin/concept/edit.phtml:57
-msgid "The position of a concept in the tree is managed in the structure editor of the thesaurus."
+msgid ""
+"The position of a concept in the tree is managed in the structure editor of "
+"the thesaurus."
 msgstr "Käsitteen sijaintia puussa hallitaan tesauruksen rakennemuokkaimessa."
 
-#: view/thesaurus/admin/concept/edit.phtml:62 view/thesaurus/admin/concept/show-details.phtml:54 view/thesaurus/admin/concept/show.phtml:68 view/thesaurus/admin/thesaurus/browse-concepts.phtml:51 view/thesaurus/site/concept/show.phtml:45
+#: view/thesaurus/admin/concept/edit.phtml:62
+#: view/thesaurus/admin/concept/show-details.phtml:54
+#: view/thesaurus/admin/concept/show.phtml:68
+#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:51
+#: view/thesaurus/site/concept/show.phtml:45
 msgid "Broader concept"
 msgstr "Laajempi käsite"
 
-#: view/thesaurus/admin/concept/edit.phtml:64 view/thesaurus/admin/concept/show.phtml:72 view/thesaurus/site/concept/show.phtml:51
+#: view/thesaurus/admin/concept/edit.phtml:64
+#: view/thesaurus/admin/concept/show.phtml:72
+#: view/thesaurus/site/concept/show.phtml:51
 msgid "Narrower concepts"
 msgstr "Suppeammat käsitteet"
 
-#: view/thesaurus/admin/concept/show-details.phtml:62 view/thesaurus/admin/thesaurus/browse.phtml:125
+#: view/thesaurus/admin/concept/show-details.phtml:62
+#: view/thesaurus/admin/thesaurus/browse.phtml:125
 msgid "[no owner]"
 msgstr "[ei omistajaa]"
 
@@ -158,7 +218,8 @@ msgstr "Omeka ei löytänyt yhtään käsitettä."
 msgid "New thesaurus"
 msgstr "Uusi tesaurus"
 
-#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:29 view/thesaurus/admin/thesaurus/structure.phtml:53
+#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:29
+#: view/thesaurus/admin/thesaurus/structure.phtml:53
 msgid "Add concept"
 msgstr "Lisää käsite"
 
@@ -166,7 +227,9 @@ msgstr "Lisää käsite"
 msgid "Tree"
 msgstr "Puu"
 
-#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:33 view/thesaurus/admin/thesaurus/structure.phtml:57 view/thesaurus/admin/thesaurus/structure.phtml:63
+#: view/thesaurus/admin/thesaurus/browse-concepts.phtml:33
+#: view/thesaurus/admin/thesaurus/structure.phtml:57
+#: view/thesaurus/admin/thesaurus/structure.phtml:63
 msgid "Edit thesaurus"
 msgstr "Muokkaa tesaurusta"
 
@@ -219,16 +282,31 @@ msgid "Import a thesaurus"
 msgstr "Tuo tesaurus"
 
 #: view/thesaurus/admin/thesaurus/convert.phtml:30
-msgid "Import a hierarchic list of concepts from a standard SKOS file (rdf, ttl, json-ld, nt) or a structured text file (txt, csv, tsv). According to the chosen destination, the result can be previewed, imported as a custom vocabulary (list of terms), or imported as a thesaurus (items with relations)."
-msgstr "Tuo hierarkkinen käsiteluettelo standardinmukaisesta SKOS-tiedostosta (rdf, ttl, json-ld, nt) tai rakenteisesta tekstitiedostosta (txt, csv, tsv). Valitun kohteen mukaan tulosta voidaan esikatsella, tuoda mukautettuna sanastona (termiluettelona) tai tesauruksena (relaatioita sisältävinä kohteina)."
+msgid ""
+"Import a hierarchic list of concepts from a standard SKOS file (rdf, ttl, "
+"json-ld, nt) or a structured text file (txt, csv, tsv). According to the "
+"chosen destination, the result can be previewed, imported as a custom "
+"vocabulary (list of terms), or imported as a thesaurus (items with "
+"relations)."
+msgstr ""
+"Tuo hierarkkinen käsiteluettelo standardinmukaisesta SKOS-tiedostosta (rdf, "
+"ttl, json-ld, nt) tai rakenteisesta tekstitiedostosta (txt, csv, tsv). "
+"Valitun kohteen mukaan tulosta voidaan esikatsella, tuoda mukautettuna "
+"sanastona (termiluettelona) tai tesauruksena (relaatioita sisältävinä "
+"kohteina)."
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:25
 msgid "Back to import"
 msgstr "Takaisin tuontiin"
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:29
-msgid "Preview of the flat list. Copy-paste it into a custom vocabulary, download it, or import it directly. What you see is what is imported."
-msgstr "Litteän luettelon esikatselu. Kopioi ja liitä se mukautettuun sanastoon, lataa se tai tuo se suoraan. Esikatselussa näkyvä sisältö tuodaan sellaisenaan."
+msgid ""
+"Preview of the flat list. Copy-paste it into a custom vocabulary, download "
+"it, or import it directly. What you see is what is imported."
+msgstr ""
+"Litteän luettelon esikatselu. Kopioi ja liitä se mukautettuun sanastoon, "
+"lataa se tai tuo se suoraan. Esikatselussa näkyvä sisältö tuodaan "
+"sellaisenaan."
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:45
 msgid "Custom vocabulary label"
@@ -255,8 +333,12 @@ msgid "Type of resources of the concepts"
 msgstr "Käsitteiden resurssityyppi"
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:68
-msgid "The concepts are managed in the thesaurus only. Create them as items to expose them with the items in browse, search and facets."
-msgstr "Käsitteitä hallitaan vain tesauruksessa. Luo ne kohteina, jotta ne näkyvät muiden kohteiden kanssa selauksessa, haussa ja faseteissa."
+msgid ""
+"The concepts are managed in the thesaurus only. Create them as items to "
+"expose them with the items in browse, search and facets."
+msgstr ""
+"Käsitteitä hallitaan vain tesauruksessa. Luo ne kohteina, jotta ne näkyvät "
+"muiden kohteiden kanssa selauksessa, haussa ja faseteissa."
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:72
 msgid "Concepts (managed in the thesaurus only)"
@@ -264,7 +346,8 @@ msgstr "Käsitteet (hallitaan vain tesauruksessa)"
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:73
 msgid "Items (exposed with the items in browse, search and facets)"
-msgstr "Kohteet (näkyvät muiden kohteiden kanssa selauksessa, haussa ja faseteissa)"
+msgstr ""
+"Kohteet (näkyvät muiden kohteiden kanssa selauksessa, haussa ja faseteissa)"
 
 #: view/thesaurus/admin/thesaurus/flat.phtml:78
 msgid "Download the list"
@@ -283,8 +366,12 @@ msgid "Concept scheme"
 msgstr "Käsitejärjestelmä"
 
 #: view/thesaurus/admin/thesaurus/maintenance-sidebar.phtml:25
-msgid "The task is done in background: the progress and the result are available in the logs of the job."
-msgstr "Tehtävä suoritetaan taustalla: sen edistyminen ja tulos ovat nähtävissä työn lokeissa."
+msgid ""
+"The task is done in background: the progress and the result are available in "
+"the logs of the job."
+msgstr ""
+"Tehtävä suoritetaan taustalla: sen edistyminen ja tulos ovat nähtävissä työn "
+"lokeissa."
 
 #: view/thesaurus/admin/thesaurus/structure.phtml:55
 msgid "Update and reindex"
@@ -303,36 +390,74 @@ msgid "Update ascendances and paths according to main settings."
 msgstr "Päivitä yläkäsiteketjut ja polut pääasetusten mukaisesti."
 
 #: data/scripts/upgrade.php:80
-msgid "It is now possible to get thesaurus data for another item without rebuilding it."
-msgstr "Tesaurustiedot voidaan nyt hakea toiselle kohteelle rakentamatta niitä uudelleen."
+msgid ""
+"It is now possible to get thesaurus data for another item without rebuilding "
+"it."
+msgstr ""
+"Tesaurustiedot voidaan nyt hakea toiselle kohteelle rakentamatta niitä "
+"uudelleen."
 
 #: data/scripts/upgrade.php:93
-msgid "Many performance improvements have been implemented. Big thesaurus can be managed instantly."
-msgstr "Useita suorituskykyparannuksia on toteutettu. Suuria tesauruksia voidaan hallita välittömästi."
+msgid ""
+"Many performance improvements have been implemented. Big thesaurus can be "
+"managed instantly."
+msgstr ""
+"Useita suorituskykyparannuksia on toteutettu. Suuria tesauruksia voidaan "
+"hallita välittömästi."
 
 #: data/scripts/upgrade.php:98
-msgid "It is now possible to import a file and to create a standard thesaurus with all linked resources."
-msgstr "Nyt on mahdollista tuoda tiedosto ja luoda standardinmukainen tesaurus kaikkine linkitettyine resursseineen."
+msgid ""
+"It is now possible to import a file and to create a standard thesaurus with "
+"all linked resources."
+msgstr ""
+"Nyt on mahdollista tuoda tiedosto ja luoda standardinmukainen tesaurus "
+"kaikkine linkitettyine resursseineen."
 
 #: data/scripts/upgrade.php:104
-msgid "{link}New settings{link_end} allow to store the path or the ascendance of each concept automatically or via the update button of the thesaurus."
-msgstr "{link}Uusien asetusten{link_end} avulla kunkin käsitteen polku tai yläkäsiteketju voidaan tallentaa automaattisesti tai tesauruksen päivityspainikkeella."
+msgid ""
+"{link}New settings{link_end} allow to store the path or the ascendance of "
+"each concept automatically or via the update button of the thesaurus."
+msgstr ""
+"{link}Uusien asetusten{link_end} avulla kunkin käsitteen polku tai "
+"yläkäsiteketju voidaan tallentaa automaattisesti tai tesauruksen "
+"päivityspainikkeella."
 
 #: data/scripts/upgrade.php:141
-msgid "The template layout of some blocks Thesaurus was renamed. Check matching pages: {json}."
-msgstr "Joidenkin Tesaurus-lohkojen malliasettelun nimi muutettiin. Tarkista vastaavat sivut: {json}."
+msgid ""
+"The template layout of some blocks Thesaurus was renamed. Check matching "
+"pages: {json}."
+msgstr ""
+"Joidenkin Tesaurus-lohkojen malliasettelun nimi muutettiin. Tarkista "
+"vastaavat sivut: {json}."
 
 #: data/scripts/upgrade.php:226
-msgid "The setting \"heading\" was removed from block Thessaurus. New blocks \"Heading\" or \"Html\" were prepended to all blocks that had a filled heading. You may check pages for styles: {json}"
-msgstr "Asetus \"heading\" poistettiin Tesaurus-lohkosta. Uudet \"Heading\"- tai \"Html\"-lohkot lisättiin kaikkien niiden lohkojen alkuun, joissa oli täytetty otsikko. Voit tarkistaa sivujen tyylit: {json}"
+msgid ""
+"The setting \"heading\" was removed from block Thessaurus. New blocks "
+"\"Heading\" or \"Html\" were prepended to all blocks that had a filled "
+"heading. You may check pages for styles: {json}"
+msgstr ""
+"Asetus \"heading\" poistettiin Tesaurus-lohkosta. Uudet \"Heading\"- tai "
+"\"Html\"-lohkot lisättiin kaikkien niiden lohkojen alkuun, joissa oli "
+"täytetty otsikko. Voit tarkistaa sivujen tyylit: {json}"
 
 #: data/scripts/upgrade.php:236
-msgid "The setting \"template\" was moved to the new block layout settings available since Omeka S v4.1. You may check pages for styles: {json}"
-msgstr "Asetus \"template\" siirrettiin uusiin lohkoasettelun asetuksiin, jotka ovat käytettävissä Omeka S:n versiosta 4.1 alkaen. Voit tarkistaa sivujen tyylit: {json}"
+msgid ""
+"The setting \"template\" was moved to the new block layout settings "
+"available since Omeka S v4.1. You may check pages for styles: {json}"
+msgstr ""
+"Asetus \"template\" siirrettiin uusiin lohkoasettelun asetuksiin, jotka ovat "
+"käytettävissä Omeka S:n versiosta 4.1 alkaen. Voit tarkistaa sivujen tyylit: "
+"{json}"
 
 #: data/scripts/upgrade.php:243
-msgid "The template files for the block Thesaurus should be moved from \"view/common/block-layout\" to \"view/common/block-template\" in your themes. You may check your themes for pages: {json}"
-msgstr "Tesaurus-lohkon mallitiedostot tulisi siirtää teemojen hakemistosta \"view/common/block-layout\" hakemistoon \"view/common/block-template\". Voit tarkistaa teemojen sivut: {json}"
+msgid ""
+"The template files for the block Thesaurus should be moved from \"view/"
+"common/block-layout\" to \"view/common/block-template\" in your themes. You "
+"may check your themes for pages: {json}"
+msgstr ""
+"Tesaurus-lohkon mallitiedostot tulisi siirtää teemojen hakemistosta \"view/"
+"common/block-layout\" hakemistoon \"view/common/block-template\". Voit "
+"tarkistaa teemojen sivut: {json}"
 
 #: data/scripts/upgrade.php:281
 msgid "{count} thesaurus labels were normalized to Unicode NFC."
@@ -343,52 +468,133 @@ msgid "The table \"term\" was renamed to \"thesaurus_term\"."
 msgstr "Taulun \"term\" nimeksi muutettiin \"thesaurus_term\"."
 
 #: data/scripts/upgrade.php:335
-msgid "A new data type \"thesaurus\" can fill values with a thesaurus concept, without a custom vocab or an item set."
-msgstr "Uusi tietotyyppi \"thesaurus\" voi täyttää arvoja tesauruksen käsitteellä ilman mukautettua sanastoa tai kohdejoukkoa."
+msgid ""
+"A new data type \"thesaurus\" can fill values with a thesaurus concept, "
+"without a custom vocab or an item set."
+msgstr ""
+"Uusi tietotyyppi \"thesaurus\" voi täyttää arvoja tesauruksen käsitteellä "
+"ilman mukautettua sanastoa tai kohdejoukkoa."
 
 #: data/scripts/upgrade.php:340
-msgid "To add it to the resource templates (and advanced resource template) that currently use the custom vocab of a thesaurus, run the task \"Thesaurus: Add thesaurus data type to custom vocab templates\" via the module Easy Admin (Check and fix). The custom vocab is kept for compatibility, and existing values remain valid."
-msgstr "Lisää se resurssimalleihin (ja laajennettuihin resurssimalleihin), jotka käyttävät tällä hetkellä tesauruksen mukautettua sanastoa, suorittamalla Easy Admin -moduulissa (Tarkista ja korjaa) tehtävä \"Tesaurus: Lisää tesauruksen tietotyyppi mukautettua sanastoa käyttäviin malleihin\". Mukautettu sanasto säilytetään yhteensopivuuden vuoksi, ja nykyiset arvot pysyvät kelvollisina."
+msgid ""
+"To add it to the resource templates (and advanced resource template) that "
+"currently use the custom vocab of a thesaurus, run the task \"Thesaurus: Add "
+"thesaurus data type to custom vocab templates\" via the module Easy Admin "
+"(Check and fix). The custom vocab is kept for compatibility, and existing "
+"values remain valid."
+msgstr ""
+"Lisää se resurssimalleihin (ja laajennettuihin resurssimalleihin), jotka "
+"käyttävät tällä hetkellä tesauruksen mukautettua sanastoa, suorittamalla "
+"Easy Admin -moduulissa (Tarkista ja korjaa) tehtävä \"Tesaurus: Lisää "
+"tesauruksen tietotyyppi mukautettua sanastoa käyttäviin malleihin\". "
+"Mukautettu sanasto säilytetään yhteensopivuuden vuoksi, ja nykyiset arvot "
+"pysyvät kelvollisina."
 
 #: data/scripts/upgrade.php:398
-msgid "The concepts may now be a dedicated resource type, not mixed with items in browse, search, facets and references. The {count} concepts stored as items are kept as items and still work, so they remain exposed with the items. If you do not need the concepts as items, the task \"Convert items into concepts\" converts the thesaurus you select."
-msgstr "Käsitteet voivat nyt olla oma resurssityyppinsä, jota ei sekoiteta kohteisiin selauksessa, haussa, faseteissa ja viittauksissa. Kohteina tallennetut {count} käsitettä säilyvät kohteina ja toimivat edelleen, joten ne näkyvät muiden kohteiden kanssa. Jos et tarvitse käsitteitä kohteina, tehtävä \"Muunna kohteet käsitteiksi\" muuntaa valitsemasi tesauruksen."
+msgid ""
+"The concepts may now be a dedicated resource type, not mixed with items in "
+"browse, search, facets and references. The {count} concepts stored as items "
+"are kept as items and still work, so they remain exposed with the items. If "
+"you do not need the concepts as items, the task \"Convert items into "
+"concepts\" converts the thesaurus you select."
+msgstr ""
+"Käsitteet voivat nyt olla oma resurssityyppinsä, jota ei sekoiteta "
+"kohteisiin selauksessa, haussa, faseteissa ja viittauksissa. Kohteina "
+"tallennetut {count} käsitettä säilyvät kohteina ja toimivat edelleen, joten "
+"ne näkyvät muiden kohteiden kanssa. Jos et tarvitse käsitteitä kohteina, "
+"tehtävä \"Muunna kohteet käsitteiksi\" muuntaa valitsemasi tesauruksen."
 
-#: data/scripts/upgrade.php:420
-msgid "The item set of a thesaurus is a standard one now, identified via the scheme it contains, not via a class. It is recommended to remove the classes \"skos:Collection\" and \"skos:OrderedCollection\" from the {count} item sets that use them, because they will be removed automatically in a future version."
-msgstr "Tesauruksen kohdejoukko on nyt tavallinen kohdejoukko, joka tunnistetaan sen sisältämän käsitejärjestelmän eikä luokan perusteella. On suositeltavaa poistaa luokat \"skos:Collection\" ja \"skos:OrderedCollection\" niitä käyttävistä {count} kohdejoukosta, koska ne poistetaan automaattisesti tulevassa versiossa."
+#: data/scripts/upgrade.php:459
+msgid ""
+"Some data of the concepts should be fixed: {count_values} values filled via "
+"a custom vocab, {count_templates} template properties and {count_references} "
+"rows referencing a concept as an item. Run the task \"Fix the data of the "
+"concepts\" on each thesaurus to process: {thesaurus}."
+msgstr ""
+"Osa käsitteiden tiedoista on korjattava: {count_values} mukautetun sanaston "
+"kautta täytettyä arvoa, {count_templates} mallin ominaisuutta ja "
+"{count_references} riviä, jotka viittaavat käsitteeseen kohteena. Suorita "
+"tehtävä \"Korjaa käsitteiden tiedot\" jokaiselle käsiteltävälle "
+"tesaurukselle: {thesaurus}."
 
-#: data/scripts/upgrade.php:480
-msgid "Some data of the concepts should be fixed: {count_values} values filled via a custom vocab, {count_templates} template properties and {count_references} rows referencing a concept as an item. Run the task \"Fix the data of the concepts\" on each thesaurus to process: {thesaurus}."
-msgstr "Osa käsitteiden tiedoista on korjattava: {count_values} mukautetun sanaston kautta täytettyä arvoa, {count_templates} mallin ominaisuutta ja {count_references} riviä, jotka viittaavat käsitteeseen kohteena. Suorita tehtävä \"Korjaa käsitteiden tiedot\" jokaiselle käsiteltävälle tesaurukselle: {thesaurus}."
+#: data/scripts/upgrade.php:502
+msgid ""
+"The data type of the items was restored in {count} template properties, "
+"because some concepts of this site are items. If you do not need the "
+"concepts as items, the task \"Convert items into concepts\" converts the "
+"thesaurus you select."
+msgstr ""
+"Kohteiden tietotyyppi palautettiin {count} mallin ominaisuuteen, koska osa "
+"tämän sivuston käsitteistä on kohteita. Jos et tarvitse käsitteitä kohteina, "
+"tehtävä \"Muunna kohteet käsitteiksi\" muuntaa valitsemasi tesauruksen."
 
-#: data/scripts/upgrade.php:523
-msgid "The data type of the items was restored in {count} template properties, because some concepts of this site are items. If you do not need the concepts as items, the task \"Convert items into concepts\" converts the thesaurus you select."
-msgstr "Kohteiden tietotyyppi palautettiin {count} mallin ominaisuuteen, koska osa tämän sivuston käsitteistä on kohteita. Jos et tarvitse käsitteitä kohteina, tehtävä \"Muunna kohteet käsitteiksi\" muuntaa valitsemasi tesauruksen."
+#: data/scripts/upgrade.php:638
+msgid ""
+"The classes \"skos:Collection\" and \"skos:OrderedCollection\" of {count} "
+"item sets are kept, because they are used: {places}. Check these places, "
+"then remove the classes from the item sets."
+msgstr ""
+"Luokat \"skos:Collection\" ja \"skos:OrderedCollection\" säilytetään {count} "
+"kokoelmassa, koska niitä käytetään: {places}. Tarkista nämä kohteet ja "
+"poista sitten luokat kokoelmista."
+
+#: data/scripts/upgrade.php:651
+msgid ""
+"Thesaurus: the class {class} was removed from the item set #{item_set_id}."
+msgstr "Sanasto: luokka {class} poistettiin kokoelmasta #{item_set_id}."
+
+#: data/scripts/upgrade.php:656
+msgid ""
+"The classes \"skos:Collection\" and \"skos:OrderedCollection\" were removed "
+"from {count} item sets of thesaurus, that are identified via their scheme: "
+"{item_set_ids}. The changes are logged."
+msgstr ""
+"Luokat \"skos:Collection\" ja \"skos:OrderedCollection\" poistettiin {count} "
+"sanaston kokoelmasta, jotka tunnistetaan niiden käsitejärjestelmän "
+"perusteella: {item_set_ids}. Muutokset kirjataan lokiin."
 
 #: Module.php:164
-msgid "The {count} concepts of the thesaurus were converted into items, so they are kept without their structure."
-msgstr "Tesauruksen {count} käsitettä muunnettiin kohteiksi, joten ne säilytetään ilman rakennettaan."
+msgid ""
+"The {count} concepts of the thesaurus were converted into items, so they are "
+"kept without their structure."
+msgstr ""
+"Tesauruksen {count} käsitettä muunnettiin kohteiksi, joten ne säilytetään "
+"ilman rakennettaan."
 
 #: Module.php:177
 msgid "The {count} concepts of the thesaurus were deleted with it."
 msgstr "Tesauruksen {count} käsitettä poistettiin sen mukana."
 
 #: Module.php:318
-msgid "The {count} concepts were deleted, with their values and the values that pointed to them."
-msgstr "{count} käsitettä poistettiin arvoineen ja niihin viittaavine arvoineen."
+msgid ""
+"The {count} concepts were deleted, with their values and the values that "
+"pointed to them."
+msgstr ""
+"{count} käsitettä poistettiin arvoineen ja niihin viittaavine arvoineen."
 
 #: Module.php:328
-msgid "The {count} concepts were converted back into items, so they are no longer structured as a thesaurus."
-msgstr "{count} käsitettä muunnettiin takaisin kohteiksi, joten ne eivät enää muodosta tesaurusrakennetta."
+msgid ""
+"The {count} concepts were converted back into items, so they are no longer "
+"structured as a thesaurus."
+msgstr ""
+"{count} käsitettä muunnettiin takaisin kohteiksi, joten ne eivät enää "
+"muodosta tesaurusrakennetta."
 
 #: Module.php:925
-msgid "The structure of the thesaurus \"{title}\" (#{item_id}) may be outdated: reindex it to rebuild the tree."
-msgstr "Tesauruksen \"{title}\" (#{item_id}) rakenne saattaa olla vanhentunut: rakenna puu uudelleen indeksoimalla tesaurus uudelleen."
+msgid ""
+"The structure of the thesaurus \"{title}\" (#{item_id}) may be outdated: "
+"reindex it to rebuild the tree."
+msgstr ""
+"Tesauruksen \"{title}\" (#{item_id}) rakenne saattaa olla vanhentunut: "
+"rakenna puu uudelleen indeksoimalla tesaurus uudelleen."
 
 #: Module.php:934
-msgid "The structure of the thesaurus \"{title}\" (#{item_id}) may be outdated: {link}reindex it{link_end} to rebuild the tree."
-msgstr "Tesauruksen \"{title}\" (#{item_id}) rakenne saattaa olla vanhentunut: rakenna puu uudelleen {link}indeksoimalla tesaurus uudelleen{link_end}."
+msgid ""
+"The structure of the thesaurus \"{title}\" (#{item_id}) may be outdated: "
+"{link}reindex it{link_end} to rebuild the tree."
+msgstr ""
+"Tesauruksen \"{title}\" (#{item_id}) rakenne saattaa olla vanhentunut: "
+"rakenna puu uudelleen {link}indeksoimalla tesaurus uudelleen{link_end}."
 
 #: Module.php:1475
 msgid "Thesaurus: Reindex thesaurus"
@@ -396,7 +602,9 @@ msgstr "Tesaurus: Indeksoi tesaurus uudelleen"
 
 #: Module.php:1476
 msgid "Thesaurus: Add thesaurus data type to custom vocab templates"
-msgstr "Tesaurus: Lisää tesauruksen tietotyyppi mukautettua sanastoa käyttäviin malleihin"
+msgstr ""
+"Tesaurus: Lisää tesauruksen tietotyyppi mukautettua sanastoa käyttäviin "
+"malleihin"
 
 #: Module.php:1482
 msgid "Thesaurus: Reindex"
@@ -415,8 +623,14 @@ msgid "Thesaurus: Data type migration"
 msgstr "Tesaurus: Tietotyypin siirto"
 
 #: Module.php:1490
-msgid "Add the thesaurus data type to the resource templates (and advanced resource template) that use the custom vocab of a thesaurus, without removing the custom vocab."
-msgstr "Lisää tesauruksen tietotyyppi resurssimalleihin (ja laajennettuihin resurssimalleihin), jotka käyttävät tesauruksen mukautettua sanastoa, poistamatta mukautettua sanastoa."
+msgid ""
+"Add the thesaurus data type to the resource templates (and advanced resource "
+"template) that use the custom vocab of a thesaurus, without removing the "
+"custom vocab."
+msgstr ""
+"Lisää tesauruksen tietotyyppi resurssimalleihin (ja laajennettuihin "
+"resurssimalleihin), jotka käyttävät tesauruksen mukautettua sanastoa, "
+"poistamatta mukautettua sanastoa."
 
 #: Module.php:1492
 msgid "Migrate"
@@ -446,11 +660,13 @@ msgstr "Yläkäsiteketjun ominaisuutta {term} ei löytynyt."
 msgid "Top concepts"
 msgstr "Ylimmän tason käsitteet"
 
-#: view/common/thesaurus-list.phtml:26 view/common/thesaurus-list.phtml:27 src/Form/ThesaurusFieldset.php:38
+#: view/common/thesaurus-list.phtml:26 view/common/thesaurus-list.phtml:27
+#: src/Form/ThesaurusFieldset.php:38
 msgid "Related concepts"
 msgstr "Liittyvät käsitteet"
 
-#: view/common/thesaurus-list.phtml:28 view/common/thesaurus-list.phtml:29 src/Form/ThesaurusFieldset.php:40
+#: view/common/thesaurus-list.phtml:28 view/common/thesaurus-list.phtml:29
+#: src/Form/ThesaurusFieldset.php:40
 msgid "Sibling concepts"
 msgstr "Sisarkäsitteet"
 
@@ -466,11 +682,13 @@ msgstr "Alakäsitteet"
 msgid "Linked concepts"
 msgstr "Linkitetyt käsitteet"
 
-#: view/common/thesaurus-tree.phtml:24 view/common/thesaurus-tree.phtml:29 view/common/thesaurus-flat.phtml:25 view/common/thesaurus-flat.phtml:27
+#: view/common/thesaurus-tree.phtml:24 view/common/thesaurus-tree.phtml:29
+#: view/common/thesaurus-flat.phtml:25 view/common/thesaurus-flat.phtml:27
 msgid "Tree of concepts"
 msgstr "Käsitteiden puu"
 
-#: view/common/thesaurus-tree.phtml:25 view/common/thesaurus-tree.phtml:26 view/common/thesaurus-flat.phtml:26
+#: view/common/thesaurus-tree.phtml:25 view/common/thesaurus-tree.phtml:26
+#: view/common/thesaurus-flat.phtml:26
 msgid "Branch of current concept"
 msgstr "Nykyisen käsitteen haara"
 
@@ -491,242 +709,344 @@ msgid "Specific concept"
 msgstr "Suppeampi käsite"
 
 #: view/thesaurus/admin/thesaurus/convert.phtml:36
-msgid "General options: separator \"{separator}\", descriptor \"{descriptor}\". {link}Edit settings{link_end}."
-msgstr "Yleiset asetukset: erotin \"{separator}\", kuvailutermi \"{descriptor}\". {link}Muokkaa asetuksia{link_end}."
+msgid ""
+"General options: separator \"{separator}\", descriptor \"{descriptor}\". "
+"{link}Edit settings{link_end}."
+msgstr ""
+"Yleiset asetukset: erotin \"{separator}\", kuvailutermi \"{descriptor}\". "
+"{link}Muokkaa asetuksia{link_end}."
 
-#: src/Job/CreateThesaurus.php:93
+#: src/Job/CreateThesaurus.php:94
 msgid "A name is required to create a thesaurus."
 msgstr "Tesauruksen luominen edellyttää nimeä."
 
-#: src/Job/CreateThesaurus.php:113
+#: src/Job/CreateThesaurus.php:114
 msgid "The format of the file is undetermined."
 msgstr "Tiedoston muotoa ei voida määrittää."
 
-#: src/Job/CreateThesaurus.php:122
+#: src/Job/CreateThesaurus.php:123
 msgid "A list of concepts is required to create a thesaurus."
 msgstr "Tesauruksen luominen edellyttää käsiteluetteloa."
 
-#: src/Job/CreateThesaurus.php:131 src/Job/UpdateConcepts.php:65
-msgid "A preferred label with the descriptor or the full path is required to fill concepts."
-msgstr "Käsitteiden täyttämiseen tarvitaan ensisijainen nimike, jossa on kuvailutermi tai koko polku."
+#: src/Job/CreateThesaurus.php:132 src/Job/UpdateConcepts.php:65
+msgid ""
+"A preferred label with the descriptor or the full path is required to fill "
+"concepts."
+msgstr ""
+"Käsitteiden täyttämiseen tarvitaan ensisijainen nimike, jossa on "
+"kuvailutermi tai koko polku."
 
-#: src/Job/CreateThesaurus.php:140 src/Controller/Admin/ThesaurusController.php:768
-msgid "The input format is defined as containing codes, but no codes are defined."
-msgstr "Syöttömuodon on määritetty sisältävän koodeja, mutta koodeja ei ole määritetty."
+#: src/Job/CreateThesaurus.php:141
+#: src/Controller/Admin/ThesaurusController.php:839
+msgid ""
+"The input format is defined as containing codes, but no codes are defined."
+msgstr ""
+"Syöttömuodon on määritetty sisältävän koodeja, mutta koodeja ei ole "
+"määritetty."
 
-#: src/Job/CreateThesaurus.php:176
+#: src/Job/CreateThesaurus.php:149
+msgid "The thesaurus cannot be created: the arguments are invalid."
+msgstr "Sanastoa ei voi luoda: argumentit ovat virheellisiä."
+
+#: src/Job/CreateThesaurus.php:178
 msgid "The property {property} for descriptor is not managed."
 msgstr "Kuvailutermin ominaisuutta {property} ei hallita."
 
-#: src/Job/CreateThesaurus.php:184 src/Job/UpdateConcepts.php:140
+#: src/Job/CreateThesaurus.php:184 src/Job/UpdateConcepts.php:135
 msgid "The property \"{property}\" for path is not managed."
 msgstr "Polun ominaisuutta \"{property}\" ei hallita."
 
-#: src/Job/CreateThesaurus.php:192 src/Job/UpdateConcepts.php:147
+#: src/Job/CreateThesaurus.php:190 src/Job/UpdateConcepts.php:141
 msgid "The property \"{property}\" for ascendance is not managed."
 msgstr "Yläkäsiteketjun ominaisuutta \"{property}\" ei hallita."
 
-#: src/Job/CreateThesaurus.php:200
+#: src/Job/CreateThesaurus.php:196
 msgid "Processing {count} descriptors in three steps."
 msgstr "Käsitellään {count} kuvailutermiä kolmessa vaiheessa."
 
-#: src/Job/CreateThesaurus.php:259
+#: src/Job/CreateThesaurus.php:255
 msgid "Step 1/3: creation of {count} descriptors."
 msgstr "Vaihe 1/3: luodaan {count} kuvailutermiä."
 
-#: src/Job/CreateThesaurus.php:298
+#: src/Job/CreateThesaurus.php:294
 msgid "Step 2/3: creation of relations between descriptors."
 msgstr "Vaihe 2/3: luodaan kuvailutermien väliset relaatiot."
 
-#: src/Job/CreateThesaurus.php:306
+#: src/Job/CreateThesaurus.php:302
 msgid "{count}/{total} descriptors completed."
 msgstr "{count}/{total} kuvailutermiä valmiina."
 
-#: src/Job/CreateThesaurus.php:343
+#: src/Job/CreateThesaurus.php:339
 msgid "Step 3/3: indexation of new thesaurus."
 msgstr "Vaihe 3/3: uuden tesauruksen indeksointi."
 
-#: src/Job/CreateThesaurus.php:363
+#: src/Job/CreateThesaurus.php:359
 msgid "The linked custom vocabulary \"{label}\" was created."
 msgstr "Linkitetty mukautettu sanasto \"{label}\" luotiin."
 
-#: src/Job/CreateThesaurus.php:368
+#: src/Job/CreateThesaurus.php:364
 msgid "Unable to create the linked custom vocabulary \"{label}\": {message}"
 msgstr "Linkitettyä mukautettua sanastoa \"{label}\" ei voitu luoda: {message}"
 
-#: src/Job/CreateThesaurus.php:375
+#: src/Job/CreateThesaurus.php:371
 msgid "The thesaurus \"{name}\" is ready, with {count} descriptors."
 msgstr "Tesaurus \"{name}\" on valmis ja sisältää {count} kuvailutermiä."
 
-#: src/Job/CreateThesaurus.php:456
-msgid "The line \"{string} has the code \"{code}\", but there is no previous descriptor to apply to it. It is skipped."
-msgstr "Rivillä \"{string}\" on koodi \"{code}\", mutta sitä edeltävää kuvailutermiä, johon se voitaisiin liittää, ei ole. Rivi ohitetaan."
+#: src/Job/CreateThesaurus.php:452
+msgid ""
+"The line \"{string} has the code \"{code}\", but there is no previous "
+"descriptor to apply to it. It is skipped."
+msgstr ""
+"Rivillä \"{string}\" on koodi \"{code}\", mutta sitä edeltävää "
+"kuvailutermiä, johon se voitaisiin liittää, ei ole. Rivi ohitetaan."
 
-#: src/Job/CreateThesaurus.php:531
+#: src/Job/CreateThesaurus.php:527
 msgid "The job was stopped. {count}/{total} lines processed."
 msgstr "Työ pysäytettiin. {count}/{total} riviä käsiteltiin."
 
-#: src/Job/CreateThesaurus.php:542 src/Job/CreateThesaurus.php:908 src/Job/UpdateConcepts.php:200
+#: src/Job/CreateThesaurus.php:538 src/Job/CreateThesaurus.php:904
+#: src/Job/UpdateConcepts.php:190
 msgid "{count}/{total} descriptors processed."
 msgstr "{count}/{total} kuvailutermiä käsitelty."
 
-#: src/Job/CreateThesaurus.php:684 src/Job/CreateThesaurus.php:688
+#: src/Job/CreateThesaurus.php:680 src/Job/CreateThesaurus.php:684
 msgid "total"
 msgstr "yhteensä"
 
-#: src/Job/CreateThesaurus.php:814
-msgid "Some properties of other vocabularies are not present in Omeka and were skipped: {list}."
-msgstr "Joitakin muiden sanastojen ominaisuuksia ei ole Omegassa, joten ne ohitettiin: {list}."
+#: src/Job/CreateThesaurus.php:810
+msgid ""
+"Some properties of other vocabularies are not present in Omeka and were "
+"skipped: {list}."
+msgstr ""
+"Joitakin muiden sanastojen ominaisuuksia ei ole Omegassa, joten ne "
+"ohitettiin: {list}."
 
-#: src/Job/CreateThesaurus.php:885
+#: src/Job/CreateThesaurus.php:881
 msgid "After first step, {count} descriptors can be processed."
 msgstr "Ensimmäisen vaiheen jälkeen voidaan käsitellä {count} kuvailutermiä."
 
-#: src/Job/CreateThesaurus.php:897 src/Job/UpdateConcepts.php:192
+#: src/Job/CreateThesaurus.php:893 src/Job/UpdateConcepts.php:182
 msgid "The job  was stopped. {count}/{total} descriptors processed."
 msgstr "Työ pysäytettiin. {count}/{total} kuvailutermiä käsiteltiin."
 
-#: src/Job/UpdateStructure.php:86 src/Job/UpdateConcepts.php:55
+#: src/Job/UpdateStructure.php:87 src/Job/UpdateConcepts.php:56
 msgid "No thesaurus specified."
 msgstr "Tesaurusta ei ole määritetty."
 
-#: src/Job/UpdateStructure.php:94 src/Job/UpdateConcepts.php:82 src/Job/IndexThesaurus.php:117
+#: src/Job/UpdateStructure.php:94 src/Job/UpdateConcepts.php:81
+#: src/Job/IndexThesaurus.php:116
 msgid "Thesaurus #{item_id} not found."
 msgstr "Tesaurusta #{item_id} ei löytynyt."
 
-#: src/Job/UpdateStructure.php:106 src/Job/UpdateConcepts.php:94
+#: src/Job/UpdateStructure.php:105 src/Job/UpdateConcepts.php:92
 msgid "Item #{item_id} is not a thesaurus."
 msgstr "Kohde #{item_id} ei ole tesaurus."
 
-#: src/Job/UpdateStructure.php:122
-msgid "The thesaurus \"{title}\" (#{item_id}) is empty. No process can be done for now. Include concepts in thesaurus first."
-msgstr "Tesaurus \"{title}\" (#{item_id}) on tyhjä. Sitä ei voida vielä käsitellä. Lisää ensin käsitteitä tesaurukseen."
+#: src/Job/UpdateStructure.php:120
+msgid ""
+"The thesaurus \"{title}\" (#{item_id}) is empty. No process can be done for "
+"now. Include concepts in thesaurus first."
+msgstr ""
+"Tesaurus \"{title}\" (#{item_id}) on tyhjä. Sitä ei voida vielä käsitellä. "
+"Lisää ensin käsitteitä tesaurukseen."
 
-#: src/Job/UpdateStructure.php:129
+#: src/Job/UpdateStructure.php:127
 msgid "Starting restructuration of thesaurus \"{title}\" (#{item_id}) ."
-msgstr "Aloitetaan tesauruksen \"{title}\" (#{item_id}) rakenteen uudelleenjärjestely."
+msgstr ""
+"Aloitetaan tesauruksen \"{title}\" (#{item_id}) rakenteen "
+"uudelleenjärjestely."
 
-#: src/Job/UpdateStructure.php:142
-msgid "Concepts were restructured and reindexed for thesaurus \"{title}\" (#{item_id}) ."
-msgstr "Tesauruksen \"{title}\" (#{item_id}) käsitteiden rakenne järjestettiin uudelleen ja käsitteet indeksoitiin uudelleen."
+#: src/Job/UpdateStructure.php:140
+msgid ""
+"Concepts were restructured and reindexed for thesaurus \"{title}\" "
+"(#{item_id}) ."
+msgstr ""
+"Tesauruksen \"{title}\" (#{item_id}) käsitteiden rakenne järjestettiin "
+"uudelleen ja käsitteet indeksoitiin uudelleen."
 
-#: src/Job/UpdateStructure.php:147
-msgid "An error occurred. Ended restructuration of thesaurus \"{title}\" (#{item_id}) ."
-msgstr "Tapahtui virhe. Tesauruksen \"{title}\" (#{item_id}) rakenteen uudelleenjärjestely päättyi."
+#: src/Job/UpdateStructure.php:145
+msgid ""
+"An error occurred. Ended restructuration of thesaurus \"{title}\" "
+"(#{item_id}) ."
+msgstr ""
+"Tapahtui virhe. Tesauruksen \"{title}\" (#{item_id}) rakenteen "
+"uudelleenjärjestely päättyi."
 
-#: src/Job/UpdateStructure.php:177
+#: src/Job/UpdateStructure.php:175
 msgid "Missing id or parent key for id #{item_id}."
 msgstr "Tunnukselta #{item_id} puuttuu tunnus tai ylätason avain."
 
-#: src/Job/UpdateStructure.php:222
+#: src/Job/UpdateStructure.php:229
 msgid "The thesaurus is now empty."
 msgstr "Tesaurus on nyt tyhjä."
 
-#: src/Job/UpdateConcepts.php:74
-msgid "No defined property for path or ascendance, so nothing to fill."
-msgstr "Polulle tai yläkäsiteketjulle ei ole määritetty ominaisuutta, joten mitään ei täytetä."
+#: src/Job/UpdateStructure.php:619
+msgid "The structure of the thesaurus #{item_id} cannot be saved: {message}"
+msgstr "Sanaston #{item_id} rakennetta ei voi tallentaa: {message}"
 
-#: src/Job/UpdateConcepts.php:109
+#: src/Job/UpdateConcepts.php:73
+msgid "No defined property for path or ascendance, so nothing to fill."
+msgstr ""
+"Polulle tai yläkäsiteketjulle ei ole määritetty ominaisuutta, joten mitään "
+"ei täytetä."
+
+#: src/Job/UpdateConcepts.php:106
 msgid "The mode \"{mode}\" is not supported."
 msgstr "Tilaa \"{mode}\" ei tueta."
 
-#: src/Job/UpdateConcepts.php:133
+#: src/Job/UpdateConcepts.php:129
 msgid "The property \"{property}\" for descriptor is not managed."
 msgstr "Kuvailutermin ominaisuutta \"{property}\" ei hallita."
 
-#: src/Job/UpdateConcepts.php:161
-msgid "The property to use as a title is not set in the template Thesaurus Concept."
-msgstr "Otsikkona käytettävää ominaisuutta ei ole määritetty Thesaurus Concept -mallissa."
+#: src/Job/UpdateConcepts.php:154
+msgid ""
+"The property to use as a title is not set in the template Thesaurus Concept."
+msgstr ""
+"Otsikkona käytettävää ominaisuutta ei ole määritetty Thesaurus Concept "
+"-mallissa."
 
-#: src/Job/UpdateConcepts.php:167
-msgid "To update data, the property used as a title in the template \"Thesaurus Concept\" must be \"skos:prefLabel\", not \"{property}\"."
-msgstr "Tietojen päivittäminen edellyttää, että \"Thesaurus Concept\" -mallissa otsikkona käytettävä ominaisuus on \"skos:prefLabel\", ei \"{property}\"."
+#: src/Job/UpdateConcepts.php:159
+msgid ""
+"To update data, the property used as a title in the template \"Thesaurus "
+"Concept\" must be \"skos:prefLabel\", not \"{property}\"."
+msgstr ""
+"Tietojen päivittäminen edellyttää, että \"Thesaurus Concept\" -mallissa "
+"otsikkona käytettävä ominaisuus on \"skos:prefLabel\", ei \"{property}\"."
 
-#: src/Job/UpdateConcepts.php:174
-msgid "To update data, the descriptor must be the preferred label, not \"{property}\"."
-msgstr "Tietojen päivittämistä varten kuvailutermin on oltava ensisijainen nimike, ei \"{property}\"."
+#: src/Job/UpdateConcepts.php:165
+msgid ""
+"To update data, the descriptor must be the preferred label, not \"{property}"
+"\"."
+msgstr ""
+"Tietojen päivittämistä varten kuvailutermin on oltava ensisijainen nimike, "
+"ei \"{property}\"."
 
-#: src/Job/UpdateConcepts.php:181
+#: src/Job/UpdateConcepts.php:171
 msgid "Updating {count} descriptors."
 msgstr "Päivitetään {count} kuvailutermiä."
 
-#: src/Job/UpdateConcepts.php:274
-msgid "Concepts were updated and reindexed for thesaurus \"{title}\" (#{item_id})."
-msgstr "Tesauruksen \"{title}\" (#{item_id}) käsitteet päivitettiin ja indeksoitiin uudelleen."
+#: src/Job/UpdateConcepts.php:264
+msgid ""
+"Concepts were updated and reindexed for thesaurus \"{title}\" (#{item_id})."
+msgstr ""
+"Tesauruksen \"{title}\" (#{item_id}) käsitteet päivitettiin ja indeksoitiin "
+"uudelleen."
 
 #: src/Job/FixConceptReferences.php:41
 msgid "No thesaurus to process: select the thesaurus to fix."
 msgstr "Ei käsiteltävää tesaurusta: valitse korjattava tesaurus."
 
-#: src/Job/FixConceptReferences.php:70
-msgid "Unable to save the rows referencing the concepts as items and the data types of the values, so the data are not fixed."
-msgstr "Käsitteisiin kohteina viittaavia rivejä ja arvojen tietotyyppejä ei voitu tallentaa, joten tietoja ei korjattu."
+#: src/Job/FixConceptReferences.php:69
+msgid ""
+"Unable to save the rows referencing the concepts as items and the data types "
+"of the values, so the data are not fixed."
+msgstr ""
+"Käsitteisiin kohteina viittaavia rivejä ja arvojen tietotyyppejä ei voitu "
+"tallentaa, joten tietoja ei korjattu."
 
-#: src/Job/FixConceptReferences.php:75
-msgid "The rows referencing the concepts as items and the data types of the values were saved in the backup #{backup_id}."
-msgstr "Käsitteisiin kohteina viittaavat rivit ja arvojen tietotyypit tallennettiin varmuuskopioon #{backup_id}."
+#: src/Job/FixConceptReferences.php:73
+msgid ""
+"The rows referencing the concepts as items and the data types of the values "
+"were saved in the backup #{backup_id}."
+msgstr ""
+"Käsitteisiin kohteina viittaavat rivit ja arvojen tietotyypit tallennettiin "
+"varmuuskopioon #{backup_id}."
 
-#: src/Job/FixConceptReferences.php:83
-msgid "{count} values pointing to a concept via a custom vocab now use the data type of the thesaurus."
-msgstr "{count} mukautetun sanaston kautta käsitteeseen viittaavaa arvoa käyttää nyt tesauruksen tietotyyppiä."
+#: src/Job/FixConceptReferences.php:81
+msgid ""
+"{count} values pointing to a concept via a custom vocab now use the data "
+"type of the thesaurus."
+msgstr ""
+"{count} mukautetun sanaston kautta käsitteeseen viittaavaa arvoa käyttää nyt "
+"tesauruksen tietotyyppiä."
 
-#: src/Job/FixConceptReferences.php:91 src/Job/ConvertItemsToConcepts.php:131
-msgid "The data type of the thesaurus was added to {count} template properties used by values of concepts."
-msgstr "Tesauruksen tietotyyppi lisättiin {count} mallin ominaisuuteen, joita käsitteisiin viittaavat arvot käyttävät."
+#: src/Job/FixConceptReferences.php:89 src/Job/ConvertItemsToConcepts.php:142
+msgid ""
+"The data type of the thesaurus was added to {count} template properties used "
+"by values of concepts."
+msgstr ""
+"Tesauruksen tietotyyppi lisättiin {count} mallin ominaisuuteen, joita "
+"käsitteisiin viittaavat arvot käyttävät."
 
-#: src/Job/FixConceptReferences.php:99
+#: src/Job/FixConceptReferences.php:97
 msgid "{count} rows referencing a concept as an item were removed or reset."
-msgstr "{count} käsitteeseen kohteena viittaavaa riviä poistettiin tai palautettiin alkutilaan."
+msgstr ""
+"{count} käsitteeseen kohteena viittaavaa riviä poistettiin tai palautettiin "
+"alkutilaan."
 
-#: src/Job/FixConceptReferences.php:105
+#: src/Job/FixConceptReferences.php:103
 msgid "The {count} thesaurus were processed (#{scheme_ids})."
 msgstr "{count} tesaurusta käsiteltiin (#{scheme_ids})."
 
-#: src/Job/ConvertItemsToConcepts.php:83
+#: src/Job/ConvertItemsToConcepts.php:88
 msgid "The property {term} is not available: the vocabulary skos is required."
 msgstr "Ominaisuus {term} ei ole käytettävissä: skos-sanasto vaaditaan."
 
-#: src/Job/ConvertItemsToConcepts.php:94 src/Job/ConvertConceptsToItems.php:62
+#: src/Job/ConvertItemsToConcepts.php:98 src/Job/ConvertConceptsToItems.php:62
 msgid "No thesaurus to convert: select the thesaurus to process."
 msgstr "Ei muunnettavaa tesaurusta: valitse käsiteltävä tesaurus."
 
-#: src/Job/ConvertItemsToConcepts.php:108
+#: src/Job/ConvertItemsToConcepts.php:112
 msgid "The job was stopped: {total} concepts were converted."
 msgstr "Työ keskeytettiin: {total} käsitettä muunnettiin."
 
-#: src/Job/ConvertItemsToConcepts.php:122
+#: src/Job/ConvertItemsToConcepts.php:126
+msgid "No thesaurus was converted: {count} thesaurus failed."
+msgstr "Yhtään sanastoa ei muunnettu: {count} sanaston muunnos epäonnistui."
+
+#: src/Job/ConvertItemsToConcepts.php:133
 msgid "No item to convert into concept: the thesaurus are up to date."
 msgstr "Ei käsitteiksi muunnettavia kohteita: tesaurukset ovat ajan tasalla."
 
-#: src/Job/ConvertItemsToConcepts.php:154
-msgid "{total} items were converted into concepts and the thesaurus were reindexed."
-msgstr "{total} kohdetta muunnettiin käsitteiksi ja tesaurukset indeksoitiin uudelleen."
+#: src/Job/ConvertItemsToConcepts.php:165
+msgid ""
+"{total} items were converted into concepts and the thesaurus were reindexed."
+msgstr ""
+"{total} kohdetta muunnettiin käsitteiksi ja tesaurukset indeksoitiin "
+"uudelleen."
 
-#: src/Job/ConvertItemsToConcepts.php:196
+#: src/Job/ConvertItemsToConcepts.php:207
 msgid "The thesaurus #{item_id} does not exist or is not an item."
 msgstr "Tesaurusta #{item_id} ei ole olemassa tai se ei ole kohde."
 
-#: src/Job/ConvertItemsToConcepts.php:226
-msgid "The conversion of the thesaurus #{item_id} is not possible: {count} items have media (#{item_ids}). Remove the media or exclude these items from the thesaurus first."
-msgstr "Tesaurusta #{item_id} ei voida muuntaa: {count} kohteella on mediaa (#{item_ids}). Poista ensin mediat tai jätä nämä kohteet tesauruksen ulkopuolelle."
+#: src/Job/ConvertItemsToConcepts.php:237
+msgid ""
+"The conversion of the thesaurus #{item_id} is not possible: {count} items "
+"have media (#{item_ids}). Remove the media or exclude these items from the "
+"thesaurus first."
+msgstr ""
+"Tesaurusta #{item_id} ei voida muuntaa: {count} kohteella on mediaa "
+"(#{item_ids}). Poista ensin mediat tai jätä nämä kohteet tesauruksen "
+"ulkopuolelle."
 
-#: src/Job/ConvertItemsToConcepts.php:307
+#: src/Job/ConvertItemsToConcepts.php:320
 msgid "Thesaurus #{item_id}: {count} items were converted into concepts."
 msgstr "Tesaurus #{item_id}: {count} kohdetta muunnettiin käsitteiksi."
 
-#: src/Job/ConvertItemsToConcepts.php:339
+#: src/Job/ConvertItemsToConcepts.php:352
 msgid "Thesaurus #{item_id}: {message}"
 msgstr "Tesaurus #{item_id}: {message}"
 
-#: src/Job/ConvertItemsToConcepts.php:346
-msgid "Thesaurus #{item_id}: unable to save the {count} rows referencing the items and the data types of {count_values} values, so the thesaurus is not converted."
-msgstr "Tesaurus #{item_id}: kohteisiin viittaavia {count} riviä ja {count_values} arvon tietotyyppejä ei voitu tallentaa, joten tesaurusta ei muunnettu."
+#: src/Job/ConvertItemsToConcepts.php:359
+msgid ""
+"Thesaurus #{item_id}: unable to save the {count} rows referencing the items "
+"and the data types of {count_values} values, so the thesaurus is not "
+"converted."
+msgstr ""
+"Tesaurus #{item_id}: kohteisiin viittaavia {count} riviä ja {count_values} "
+"arvon tietotyyppejä ei voitu tallentaa, joten tesaurusta ei muunnettu."
 
-#: src/Job/ConvertItemsToConcepts.php:353
-msgid "Thesaurus #{item_id}: {count} rows referencing the items and the data types of {count_values} values were saved in the backup #{backup_id}, so the conversion can be reverted."
-msgstr "Tesaurus #{item_id}: kohteisiin viittaavat {count} riviä ja {count_values} arvon tietotyypit tallennettiin varmuuskopioon #{backup_id}, joten muunnos voidaan peruuttaa."
+#: src/Job/ConvertItemsToConcepts.php:366
+msgid ""
+"Thesaurus #{item_id}: {count} rows referencing the items and the data types "
+"of {count_values} values were saved in the backup #{backup_id}, so the "
+"conversion can be reverted."
+msgstr ""
+"Tesaurus #{item_id}: kohteisiin viittaavat {count} riviä ja {count_values} "
+"arvon tietotyypit tallennettiin varmuuskopioon #{backup_id}, joten muunnos "
+"voidaan peruuttaa."
 
-#: src/Job/ConvertItemsToConcepts.php:392
+#: src/Job/ConvertItemsToConcepts.php:405
 msgid "All the concepts are converted: the old index table was removed."
 msgstr "Kaikki käsitteet on muunnettu: vanha indeksitaulu poistettiin."
 
@@ -734,41 +1054,63 @@ msgstr "Kaikki käsitteet on muunnettu: vanha indeksitaulu poistettiin."
 msgid "No thesaurus in the database."
 msgstr "Tietokannassa ei ole tesauruksia."
 
-#: src/Job/IndexThesaurus.php:124
+#: src/Job/IndexThesaurus.php:123
 msgid "Starting indexing of thesaurus \"{title}\" (#{item_id})."
 msgstr "Aloitetaan tesauruksen \"{title}\" (#{item_id}) indeksointi."
 
-#: src/Job/IndexThesaurus.php:136
+#: src/Job/IndexThesaurus.php:135
 msgid "Thesaurus \"{title}\" (#{item_id}) not indexed."
 msgstr "Tesaurusta \"{title}\" (#{item_id}) ei indeksoitu."
 
-#: src/Job/IndexThesaurus.php:174
+#: src/Job/IndexThesaurus.php:173
 msgid "Thesaurus #{item_id} has a missing top concept for item #{item_id_2}."
-msgstr "Tesauruksesta #{item_id} puuttuu kohteen #{item_id_2} ylimmän tason käsite."
+msgstr ""
+"Tesauruksesta #{item_id} puuttuu kohteen #{item_id_2} ylimmän tason käsite."
 
-#: src/Job/IndexThesaurus.php:214
-msgid "Thesaurus \"{title}\" (#{item_id}) is made of items: its structure is read from the skos values, so there is no index to build. If you do not need the concepts as items, the task \"Convert items into concepts\" converts them into a dedicated resource type."
-msgstr "Tesaurus \"{title}\" (#{item_id}) koostuu kohteista: sen rakenne luetaan skos-arvoista, joten rakennettavaa indeksiä ei ole. Jos et tarvitse käsitteitä kohteina, tehtävä \"Muunna kohteet käsitteiksi\" muuntaa ne omaksi resurssityypikseen."
+#: src/Job/IndexThesaurus.php:213
+msgid ""
+"Thesaurus \"{title}\" (#{item_id}) is made of items: its structure is read "
+"from the skos values, so there is no index to build. If you do not need the "
+"concepts as items, the task \"Convert items into concepts\" converts them "
+"into a dedicated resource type."
+msgstr ""
+"Tesaurus \"{title}\" (#{item_id}) koostuu kohteista: sen rakenne luetaan "
+"skos-arvoista, joten rakennettavaa indeksiä ei ole. Jos et tarvitse "
+"käsitteitä kohteina, tehtävä \"Muunna kohteet käsitteiksi\" muuntaa ne "
+"omaksi resurssityypikseen."
 
-#: src/Job/IndexThesaurus.php:221
+#: src/Job/IndexThesaurus.php:220
 msgid "Thesaurus \"{title}\" (#{item_id}) indexed: {count} concepts."
 msgstr "Tesaurus \"{title}\" (#{item_id}) indeksoitiin: {count} käsitettä."
 
 #: src/Job/MigrateDataTypes.php:47
-msgid "The thesaurus scheme class is not set; the module may not be fully installed."
-msgstr "Tesauruksen käsitejärjestelmän luokkaa ei ole määritetty; moduulia ei ehkä ole asennettu kokonaan."
+msgid ""
+"The thesaurus scheme class is not set; the module may not be fully installed."
+msgstr ""
+"Tesauruksen käsitejärjestelmän luokkaa ei ole määritetty; moduulia ei ehkä "
+"ole asennettu kokonaan."
 
 #: src/Job/MigrateDataTypes.php:57
 msgid "No thesaurus custom vocab found; nothing to migrate."
 msgstr "Tesauruksen mukautettua sanastoa ei löytynyt; mitään ei siirretä."
 
 #: src/Job/MigrateDataTypes.php:66
-msgid "Migration done: the thesaurus data type was added to {rtp} resource template properties and {art} advanced resource template configs."
-msgstr "Siirto valmis: tesauruksen tietotyyppi lisättiin resurssimallien ominaisuuksiin ({rtp}) ja laajennettujen resurssimallien määrityksiin ({art})."
+msgid ""
+"Migration done: the thesaurus data type was added to {rtp} resource template "
+"properties and {art} advanced resource template configs."
+msgstr ""
+"Siirto valmis: tesauruksen tietotyyppi lisättiin resurssimallien "
+"ominaisuuksiin ({rtp}) ja laajennettujen resurssimallien määrityksiin "
+"({art})."
 
 #: src/Job/MigrateDataTypes.php:190
-msgid "The setting \"{id}\" (table {table}) references the thesaurus custom vocab \"{cv}\". Review it manually to use the thesaurus data type if wanted."
-msgstr "Asetus \"{id}\" (taulu {table}) viittaa tesauruksen mukautettuun sanastoon \"{cv}\". Tarkista se manuaalisesti, jos haluat käyttää tesauruksen tietotyyppiä."
+msgid ""
+"The setting \"{id}\" (table {table}) references the thesaurus custom vocab "
+"\"{cv}\". Review it manually to use the thesaurus data type if wanted."
+msgstr ""
+"Asetus \"{id}\" (taulu {table}) viittaa tesauruksen mukautettuun sanastoon "
+"\"{cv}\". Tarkista se manuaalisesti, jos haluat käyttää tesauruksen "
+"tietotyyppiä."
 
 #: src/Job/ConvertConceptsToItems.php:72
 msgid "The job was stopped: {total} concepts were converted into items."
@@ -787,28 +1129,65 @@ msgid "{total} concepts were converted into items."
 msgstr "{total} käsitettä muunnettiin kohteiksi."
 
 #: src/Job/ConvertConceptsToItems.php:119
-msgid "The rollback may be incomplete: the rows whose target was removed since the conversion and the rows of the tables without a single primary key are not restored, and the data type of the thesaurus added manually to a template since the conversion is removed too. Check the thesaurus, the templates and the related resources."
-msgstr "Palautus voi jäädä puutteelliseksi: rivejä, joiden viittauskohde on poistettu muunnoksen jälkeen, ja sellaisten taulujen rivejä, joilla ei ole yksittäistä pääavainta, ei palauteta. Myös muunnoksen jälkeen malliin käsin lisätty tesauruksen tietotyyppi poistetaan. Tarkista tesaurus, mallit ja niihin liittyvät resurssit."
+msgid ""
+"The rollback may be incomplete: the rows whose target was removed since the "
+"conversion and the rows of the tables without a single primary key are not "
+"restored, and the data type of the thesaurus added manually to a template "
+"since the conversion is removed too. Check the thesaurus, the templates and "
+"the related resources."
+msgstr ""
+"Palautus voi jäädä puutteelliseksi: rivejä, joiden viittauskohde on "
+"poistettu muunnoksen jälkeen, ja sellaisten taulujen rivejä, joilla ei ole "
+"yksittäistä pääavainta, ei palauteta. Myös muunnoksen jälkeen malliin käsin "
+"lisätty tesauruksen tietotyyppi poistetaan. Tarkista tesaurus, mallit ja "
+"niihin liittyvät resurssit."
 
 #: src/Job/ConvertConceptsToItems.php:122
-msgid "The rollback may be incomplete: the data of the conversion were not saved, so the assignments to item sets and sites, the data types of the values and the configurations of the templates are not restored. Check the thesaurus and the related resources."
-msgstr "Palautus voi jäädä puutteelliseksi: muunnoksen tietoja ei tallennettu, joten kytkentöjä kohdejoukkoihin ja sivustoihin, arvojen tietotyyppejä eikä mallien asetuksia palauteta. Tarkista tesaurus ja siihen liittyvät resurssit."
+msgid ""
+"The rollback may be incomplete: the data of the conversion were not saved, "
+"so the assignments to item sets and sites, the data types of the values and "
+"the configurations of the templates are not restored. Check the thesaurus "
+"and the related resources."
+msgstr ""
+"Palautus voi jäädä puutteelliseksi: muunnoksen tietoja ei tallennettu, joten "
+"kytkentöjä kohdejoukkoihin ja sivustoihin, arvojen tietotyyppejä eikä "
+"mallien asetuksia palauteta. Tarkista tesaurus ja siihen liittyvät resurssit."
 
 #: src/Job/ConvertConceptsToItems.php:136
 msgid "The rows and the data types saved by the conversion were not restored."
-msgstr "Muunnoksen yhteydessä tallennettuja rivejä ja tietotyyppejä ei palautettu."
+msgstr ""
+"Muunnoksen yhteydessä tallennettuja rivejä ja tietotyyppejä ei palautettu."
 
 #: src/Job/ConvertConceptsToItems.php:150
-msgid "No saved data were found for these thesaurus: the assignments to item sets and sites are not restored and the values keep the data type \"resource:item\"."
-msgstr "Näille tesauruksille ei löytynyt tallennettuja tietoja: kytkentöjä kohdejoukkoihin ja sivustoihin ei palauteta ja arvojen tietotyyppinä säilyy \"resource:item\"."
+msgid ""
+"No saved data were found for these thesaurus: the assignments to item sets "
+"and sites are not restored and the values keep the data type "
+"\"resource:item\"."
+msgstr ""
+"Näille tesauruksille ei löytynyt tallennettuja tietoja: kytkentöjä "
+"kohdejoukkoihin ja sivustoihin ei palauteta ja arvojen tietotyyppinä säilyy "
+"\"resource:item\"."
 
 #: src/Job/ConvertConceptsToItems.php:156
-msgid "The current data are kept and completed by the backup #{backup_id} of {date}: only the missing rows and the data types unchanged since the conversion are restored."
-msgstr "Nykyiset tiedot säilytetään ja niitä täydennetään varmuuskopiosta #{backup_id} ({date}): vain puuttuvat rivit ja muunnoksen jälkeen muuttumattomina pysyneet tietotyypit palautetaan."
+msgid ""
+"The current data are kept and completed by the backup #{backup_id} of "
+"{date}: only the missing rows and the data types unchanged since the "
+"conversion are restored."
+msgstr ""
+"Nykyiset tiedot säilytetään ja niitä täydennetään varmuuskopiosta "
+"#{backup_id} ({date}): vain puuttuvat rivit ja muunnoksen jälkeen "
+"muuttumattomina pysyneet tietotyypit palautetaan."
 
 #: src/Job/ConvertConceptsToItems.php:165
-msgid "{count} rows referencing the items and the data types of {count_values} values were restored and the data type of the thesaurus was removed from {count_templates} configurations of templates, from the backup #{backup_id} of {date}."
-msgstr "Kohteisiin viittaavat {count} riviä ja {count_values} arvon tietotyypit palautettiin varmuuskopiosta #{backup_id} ({date}), ja tesauruksen tietotyyppi poistettiin {count_templates} malliasetuksesta."
+msgid ""
+"{count} rows referencing the items and the data types of {count_values} "
+"values were restored and the data type of the thesaurus was removed from "
+"{count_templates} configurations of templates, from the backup #{backup_id} "
+"of {date}."
+msgstr ""
+"Kohteisiin viittaavat {count} riviä ja {count_values} arvon tietotyypit "
+"palautettiin varmuuskopiosta #{backup_id} ({date}), ja tesauruksen "
+"tietotyyppi poistettiin {count_templates} malliasetuksesta."
 
 #: src/Job/ConvertConceptsToItems.php:262
 msgid "Thesaurus #{item_id}: {count} concepts were converted into items."
@@ -839,8 +1218,11 @@ msgid "Property used for the full path (ascendance and descriptor)"
 msgstr "Koko polussa (yläkäsiteketju ja kuvailutermi) käytettävä ominaisuus"
 
 #: src/Form/SettingsFieldset.php:45 src/Form/SettingsFieldset.php:63
-msgid "To store the path or the ascendance simplifies form filling and searches."
-msgstr "Polun tai yläkäsiteketjun tallentaminen helpottaa lomakkeiden täyttämistä ja hakuja."
+msgid ""
+"To store the path or the ascendance simplifies form filling and searches."
+msgstr ""
+"Polun tai yläkäsiteketjun tallentaminen helpottaa lomakkeiden täyttämistä ja "
+"hakuja."
 
 #: src/Form/SettingsFieldset.php:48 src/Form/SettingsFieldset.php:66
 msgid "Skos preferred label (not recommended)"
@@ -867,8 +1249,12 @@ msgid "Ascendance separator (with spaces)"
 msgstr "Yläkäsiteketjun erotin (välilyönteineen)"
 
 #: src/Form/SettingsFieldset.php:82
-msgid "Usually \" :: \", \" -- \", \" / \" or \" > \". Set a leading and a trailing space if needed. It must not be used in descriptors."
-msgstr "Tavallisesti \" :: \", \" -- \", \" / \" tai \" > \". Lisää tarvittaessa alku- ja loppuvälilyönti. Erotinta ei saa käyttää kuvailutermeissä."
+msgid ""
+"Usually \" :: \", \" -- \", \" / \" or \" > \". Set a leading and a trailing "
+"space if needed. It must not be used in descriptors."
+msgstr ""
+"Tavallisesti \" :: \", \" -- \", \" / \" tai \" > \". Lisää tarvittaessa "
+"alku- ja loppuvälilyönti. Erotinta ei saa käyttää kuvailutermeissä."
 
 #: src/Form/SettingsFieldset.php:94
 msgid "Display of html \"select\" options"
@@ -980,7 +1366,9 @@ msgstr "Laajennettu taso"
 
 #: src/Form/ThesaurusFieldset.php:113
 msgid "Set 0 to start closed, a big number to display all levels."
-msgstr "Aseta arvoksi 0, jotta näkymä avautuu suljettuna, tai suuri luku, jotta kaikki tasot näytetään."
+msgstr ""
+"Aseta arvoksi 0, jotta näkymä avautuu suljettuna, tai suuri luku, jotta "
+"kaikki tasot näytetään."
 
 #: src/Form/UpdateConceptsForm.php:17
 msgid "Mode"
@@ -1039,16 +1427,24 @@ msgid "Property mapping for prepended or appended codes"
 msgstr "Alkuun tai loppuun lisättyjen koodien ominaisuusmääritys"
 
 #: src/Form/ImportForm.php:63
-msgid "Set codes mapped with the property. A property can be set directly when used in input table."
-msgstr "Määritä koodeille vastaava ominaisuus. Ominaisuus voidaan määrittää suoraan, kun sitä käytetään syöttötaulukossa."
+msgid ""
+"Set codes mapped with the property. A property can be set directly when used "
+"in input table."
+msgstr ""
+"Määritä koodeille vastaava ominaisuus. Ominaisuus voidaan määrittää suoraan, "
+"kun sitä käytetään syöttötaulukossa."
 
 #: src/Form/ImportForm.php:109
 msgid "SKOS values to import"
 msgstr "Tuotavat SKOS-arvot"
 
 #: src/Form/ImportForm.php:110
-msgid "The preferred labels and the hierarchy are always imported. The preview does not show all the imported values."
-msgstr "Ensisijaiset nimikkeet ja hierarkia tuodaan aina. Esikatselu ei näytä kaikkia tuotavia arvoja."
+msgid ""
+"The preferred labels and the hierarchy are always imported. The preview does "
+"not show all the imported values."
+msgstr ""
+"Ensisijaiset nimikkeet ja hierarkia tuodaan aina. Esikatselu ei näytä "
+"kaikkia tuotavia arvoja."
 
 #: src/Form/ImportForm.php:112
 msgid "Multilingual (else the Omeka admin language)"
@@ -1071,8 +1467,11 @@ msgid "External alignments (exactMatch, closeMatch…)"
 msgstr "Ulkoiset vastaavuudet (exactMatch, closeMatch…)"
 
 #: src/Form/ImportForm.php:117
-msgid "Other vocabularies (imported if the property exists in Omeka, else logged)"
-msgstr "Muut sanastot (tuodaan, jos ominaisuus on Omegassa; muussa tapauksessa kirjataan lokiin)"
+msgid ""
+"Other vocabularies (imported if the property exists in Omeka, else logged)"
+msgstr ""
+"Muut sanastot (tuodaan, jos ominaisuus on Omegassa; muussa tapauksessa "
+"kirjataan lokiin)"
 
 #: src/Form/ImportForm.php:137
 msgid "Skip first line"
@@ -1104,7 +1503,9 @@ msgstr "Muunna merkkijono pieniksi kirjaimiksi ja ensimmäinen kirjain isoksi"
 
 #: src/Form/ImportForm.php:155
 msgid "Lower case for string and upper case for each word"
-msgstr "Muunna merkkijono pieniksi kirjaimiksi ja jokaisen sanan ensimmäinen kirjain isoksi"
+msgstr ""
+"Muunna merkkijono pieniksi kirjaimiksi ja jokaisen sanan ensimmäinen kirjain "
+"isoksi"
 
 #: src/Form/ImportForm.php:156
 msgid "Upper case for string"
@@ -1127,8 +1528,18 @@ msgid "Thesaurus (items with relations)"
 msgstr "Tesaurus (relaatioita sisältävät kohteet)"
 
 #: src/Form/ImportForm.php:189
-msgid "The concepts are a dedicated resource type since version 3.4.26: they are managed in the thesaurus and they are not mixed with the items in browse, search, facets and references. Create them as items to expose them with the items, for example to display them in the public pages or to index them in the search engines."
-msgstr "Käsitteet ovat oma resurssityyppinsä versiosta 3.4.26 alkaen: niitä hallitaan tesauruksessa eikä niitä sekoiteta kohteisiin selauksessa, haussa, faseteissa ja viittauksissa. Luo ne kohteina, jotta ne näkyvät muiden kohteiden kanssa esimerkiksi julkisilla sivuilla tai jotta ne voidaan indeksoida hakukoneissa."
+msgid ""
+"The concepts are a dedicated resource type since version 3.4.26: they are "
+"managed in the thesaurus and they are not mixed with the items in browse, "
+"search, facets and references. Create them as items to expose them with the "
+"items, for example to display them in the public pages or to index them in "
+"the search engines."
+msgstr ""
+"Käsitteet ovat oma resurssityyppinsä versiosta 3.4.26 alkaen: niitä "
+"hallitaan tesauruksessa eikä niitä sekoiteta kohteisiin selauksessa, haussa, "
+"faseteissa ja viittauksissa. Luo ne kohteina, jotta ne näkyvät muiden "
+"kohteiden kanssa esimerkiksi julkisilla sivuilla tai jotta ne voidaan "
+"indeksoida hakukoneissa."
 
 #: src/Form/ImportForm.php:206
 msgid "Leave empty to use the file name."
@@ -1139,8 +1550,14 @@ msgid "Create the linked custom vocabulary (item set) [deprecated]"
 msgstr "Luo linkitetty mukautettu sanasto (kohdejoukko) [vanhentunut]"
 
 #: src/Form/ImportForm.php:235
-msgid "Deprecated: the thesaurus data type does not require it and the module CustomVocab is optional. It is kept for the thesaurus that still use a custom vocab."
-msgstr "Vanhentunut: tesauruksen tietotyyppi ei edellytä sitä, ja CustomVocab-lisäosa on valinnainen. Se säilytetään tesauruksille, jotka käyttävät edelleen mukautettua sanastoa."
+msgid ""
+"Deprecated: the thesaurus data type does not require it and the module "
+"CustomVocab is optional. It is kept for the thesaurus that still use a "
+"custom vocab."
+msgstr ""
+"Vanhentunut: tesauruksen tietotyyppi ei edellytä sitä, ja CustomVocab-"
+"lisäosa on valinnainen. Se säilytetään tesauruksille, jotka käyttävät "
+"edelleen mukautettua sanastoa."
 
 #: src/Form/ConfirmAllForm.php:22
 msgid "Limit deletion"
@@ -1170,209 +1587,320 @@ msgstr "Laajemman käsitteen on kuuluttava samaan käsitejärjestelmään."
 msgid "A concept cannot be an ancestor of itself."
 msgstr "Käsite ei voi olla itsensä yläkäsite."
 
-#: src/Controller/Admin/ThesaurusController.php:96
+#: src/Controller/Admin/ThesaurusController.php:161
 msgid "thesaurus"
 msgstr "tesaurus"
 
-#: src/Controller/Admin/ThesaurusController.php:118
+#: src/Controller/Admin/ThesaurusController.php:183
 msgid "The item #{item_id} is not available."
 msgstr "Kohde #{item_id} ei ole käytettävissä."
 
-#: src/Controller/Admin/ThesaurusController.php:126
+#: src/Controller/Admin/ThesaurusController.php:191
 msgid "The item #{item_id} does not belong to a thesaurus."
 msgstr "Kohde #{item_id} ei kuulu tesaurukseen."
 
-#: src/Controller/Admin/ThesaurusController.php:135
+#: src/Controller/Admin/ThesaurusController.php:200
 msgid "Thesaurus scheme successfully deleted"
 msgstr "Tesauruksen käsitejärjestelmä poistettiin onnistuneesti"
 
-#: src/Controller/Admin/ThesaurusController.php:150
+#: src/Controller/Admin/ThesaurusController.php:215
 msgid "Full thesaurus successfully deleted"
 msgstr "Koko tesaurus poistettiin onnistuneesti"
 
-#: src/Controller/Admin/ThesaurusController.php:151
+#: src/Controller/Admin/ThesaurusController.php:216
 msgid "Full thesaurus and item set successfully deleted"
 msgstr "Koko tesaurus ja kohdejoukko poistettiin onnistuneesti"
 
-#: src/Controller/Admin/ThesaurusController.php:196
+#: src/Controller/Admin/ThesaurusController.php:261
 msgid "Item #{item_id} is not a skos scheme and is not a thesaurus."
 msgstr "Kohde #{item_id} ei ole SKOS-käsitejärjestelmä eikä tesaurus."
 
-#: src/Controller/Admin/ThesaurusController.php:286 src/Controller/Admin/ThesaurusController.php:301
+#: src/Controller/Admin/ThesaurusController.php:357
+#: src/Controller/Admin/ThesaurusController.php:372
 msgid "User is not allowed to batch edit thesaurus."
 msgstr "Käyttäjällä ei ole oikeutta muokata tesauruksia eräajona."
 
-#: src/Controller/Admin/ThesaurusController.php:329
+#: src/Controller/Admin/ThesaurusController.php:400
 msgid "id"
 msgstr "tunnus"
 
-#: src/Controller/Admin/ThesaurusController.php:351
-msgid "Indexing concepts in background ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Käsitteitä indeksoidaan taustalla ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:422
+msgid ""
+"Indexing concepts in background ({link}job #{job_id}{link_end}, {link_log}"
+"logs{link_end})."
+msgstr ""
+"Käsitteitä indeksoidaan taustalla ({link}työ #{job_id}{link_end}, {link_log}"
+"lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:385 src/Controller/Admin/ThesaurusController.php:421
+#: src/Controller/Admin/ThesaurusController.php:456
+#: src/Controller/Admin/ThesaurusController.php:492
 msgid "Select the thesaurus to convert."
 msgstr "Valitse muunnettava tesaurus."
 
-#: src/Controller/Admin/ThesaurusController.php:393
-msgid "Converting items into concepts in background ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Kohteita muunnetaan käsitteiksi taustalla ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:464
+msgid ""
+"Converting items into concepts in background ({link}job #{job_id}{link_end}, "
+"{link_log}logs{link_end})."
+msgstr ""
+"Kohteita muunnetaan käsitteiksi taustalla ({link}työ #{job_id}{link_end}, "
+"{link_log}lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:432
-msgid "Converting concepts into items in background ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Käsitteitä muunnetaan kohteiksi taustalla ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:503
+msgid ""
+"Converting concepts into items in background ({link}job #{job_id}{link_end}, "
+"{link_log}logs{link_end})."
+msgstr ""
+"Käsitteitä muunnetaan kohteiksi taustalla ({link}työ #{job_id}{link_end}, "
+"{link_log}lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:460
+#: src/Controller/Admin/ThesaurusController.php:531
 msgid "Select the thesaurus to fix."
 msgstr "Valitse korjattava tesaurus."
 
-#: src/Controller/Admin/ThesaurusController.php:468
-msgid "Fixing the data of the concepts in background ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Käsitteiden tietoja korjataan taustalla ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:539
+msgid ""
+"Fixing the data of the concepts in background ({link}job #{job_id}"
+"{link_end}, {link_log}logs{link_end})."
+msgstr ""
+"Käsitteiden tietoja korjataan taustalla ({link}työ #{job_id}{link_end}, "
+"{link_log}lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:508 src/Controller/Admin/ThesaurusController.php:510
+#: src/Controller/Admin/ThesaurusController.php:579
+#: src/Controller/Admin/ThesaurusController.php:581
 msgid "Migrate data types"
 msgstr "Siirrä tietotyypit"
 
-#: src/Controller/Admin/ThesaurusController.php:509
-msgid "The data type \"thesaurus\" is added to the resource templates and to the configs that use the custom vocab of a thesaurus, so the concepts can be selected in a tree. The custom vocabs are not removed and the existing values are not modified."
-msgstr "Tietotyyppi \"thesaurus\" lisätään resurssimalleihin ja asetuksiin, jotka käyttävät tesauruksen mukautettua sanastoa, jotta käsitteet voidaan valita puusta. Mukautettuja sanastoja ei poisteta eikä olemassa olevia arvoja muuteta."
+#: src/Controller/Admin/ThesaurusController.php:580
+msgid ""
+"The data type \"thesaurus\" is added to the resource templates and to the "
+"configs that use the custom vocab of a thesaurus, so the concepts can be "
+"selected in a tree. The custom vocabs are not removed and the existing "
+"values are not modified."
+msgstr ""
+"Tietotyyppi \"thesaurus\" lisätään resurssimalleihin ja asetuksiin, jotka "
+"käyttävät tesauruksen mukautettua sanastoa, jotta käsitteet voidaan valita "
+"puusta. Mukautettuja sanastoja ei poisteta eikä olemassa olevia arvoja "
+"muuteta."
 
-#: src/Controller/Admin/ThesaurusController.php:513 src/Controller/Admin/ThesaurusController.php:515
+#: src/Controller/Admin/ThesaurusController.php:584
+#: src/Controller/Admin/ThesaurusController.php:586
 msgid "Convert items into concepts"
 msgstr "Muunna kohteet käsitteiksi"
 
-#: src/Controller/Admin/ThesaurusController.php:514
+#: src/Controller/Admin/ThesaurusController.php:585
 msgid ""
-"This conversion is optional: a thesaurus may remain made of items, for example to expose its concepts with the items in browse, search and facets. If you do not need the concepts as items, the items that belong to the selected thesaurus are converted into concepts, that are a dedicated resource type since version 3.4.26. The ids and the values are kept, so the links to the concepts remain valid, but the items are removed from the browse of the items. The items with a media cannot be converted. The assignments to item sets and sites, the data of the other modules and the data types of the values are saved in the database before any change, so the conversion can be reverted with the task \"Convert concepts into items\". Without backup, the thesaurus "
-"is not converted."
-msgstr "Tämä muunnos on valinnainen: tesaurus voi edelleen koostua kohteista, esimerkiksi jotta sen käsitteet näkyvät muiden kohteiden kanssa selauksessa, haussa ja faseteissa. Jos et tarvitse käsitteitä kohteina, valittuun tesaurukseen kuuluvat kohteet muunnetaan käsitteiksi, jotka ovat oma resurssityyppinsä versiosta 3.4.26 alkaen. Tunnisteet ja arvot säilytetään, joten linkit käsitteisiin pysyvät toimivina, mutta kohteet poistuvat kohteiden selausnäkymästä. Mediaa sisältäviä kohteita ei voida muuntaa. Kytkennät kohdejoukkoihin ja sivustoihin, muiden lisäosien tiedot ja arvojen tietotyypit tallennetaan tietokantaan ennen muutoksia, joten muunnos voidaan peruuttaa tehtävällä \"Muunna käsitteet kohteiksi\". Tesaurusta ei muunneta ilman varmuuskopiota."
+"This conversion is optional: a thesaurus may remain made of items, for "
+"example to expose its concepts with the items in browse, search and facets. "
+"If you do not need the concepts as items, the items that belong to the "
+"selected thesaurus are converted into concepts, that are a dedicated "
+"resource type since version 3.4.26. The ids and the values are kept, so the "
+"links to the concepts remain valid, but the items are removed from the "
+"browse of the items. The items with a media cannot be converted. The "
+"assignments to item sets and sites, the data of the other modules and the "
+"data types of the values are saved in the database before any change, so the "
+"conversion can be reverted with the task \"Convert concepts into items\". "
+"Without backup, the thesaurus is not converted."
+msgstr ""
+"Tämä muunnos on valinnainen: tesaurus voi edelleen koostua kohteista, "
+"esimerkiksi jotta sen käsitteet näkyvät muiden kohteiden kanssa selauksessa, "
+"haussa ja faseteissa. Jos et tarvitse käsitteitä kohteina, valittuun "
+"tesaurukseen kuuluvat kohteet muunnetaan käsitteiksi, jotka ovat oma "
+"resurssityyppinsä versiosta 3.4.26 alkaen. Tunnisteet ja arvot säilytetään, "
+"joten linkit käsitteisiin pysyvät toimivina, mutta kohteet poistuvat "
+"kohteiden selausnäkymästä. Mediaa sisältäviä kohteita ei voida muuntaa. "
+"Kytkennät kohdejoukkoihin ja sivustoihin, muiden lisäosien tiedot ja arvojen "
+"tietotyypit tallennetaan tietokantaan ennen muutoksia, joten muunnos voidaan "
+"peruuttaa tehtävällä \"Muunna käsitteet kohteiksi\". Tesaurusta ei muunneta "
+"ilman varmuuskopiota."
 
-#: src/Controller/Admin/ThesaurusController.php:519 src/Controller/Admin/ThesaurusController.php:521
+#: src/Controller/Admin/ThesaurusController.php:590
+#: src/Controller/Admin/ThesaurusController.php:592
 msgid "Convert concepts into items"
 msgstr "Muunna käsitteet kohteiksi"
 
-#: src/Controller/Admin/ThesaurusController.php:520
-msgid "The concepts of a thesaurus are converted back into items, in order to rollback a conversion. The ids and the values are kept, so the links remain valid, and the structure remains available via the skos values, so the thesaurus can be converted again. The assignments to item sets and sites, the data of the other modules and the data types of the values are restored from the backup saved by the conversion. Warning: the rollback may be incomplete when this backup is missing, when the resources changed since the conversion, or when the data were saved by an older version, and the data type of the thesaurus added manually to a template since the conversion is removed too, so a backup of the database remains recommended."
-msgstr "Tesauruksen käsitteet muunnetaan takaisin kohteiksi aiemman muunnoksen peruuttamiseksi. Tunnisteet ja arvot säilytetään, joten linkit pysyvät toimivina, ja rakenne on edelleen saatavilla skos-arvojen kautta, joten tesaurus voidaan muuntaa uudelleen. Kytkennät kohdejoukkoihin ja sivustoihin, muiden lisäosien tiedot ja arvojen tietotyypit palautetaan muunnoksen yhteydessä tallennetusta varmuuskopiosta. Varoitus: palautus voi jäädä puutteelliseksi, jos varmuuskopio puuttuu, resurssit ovat muuttuneet muunnoksen jälkeen tai tiedot on tallennettu vanhemmalla versiolla. Myös muunnoksen jälkeen malliin käsin lisätty tesauruksen tietotyyppi poistetaan, joten tietokannan varmuuskopiointi on edelleen suositeltavaa."
+#: src/Controller/Admin/ThesaurusController.php:591
+msgid ""
+"The concepts of a thesaurus are converted back into items, in order to "
+"rollback a conversion. The ids and the values are kept, so the links remain "
+"valid, and the structure remains available via the skos values, so the "
+"thesaurus can be converted again. The assignments to item sets and sites, "
+"the data of the other modules and the data types of the values are restored "
+"from the backup saved by the conversion. Warning: the rollback may be "
+"incomplete when this backup is missing, when the resources changed since the "
+"conversion, or when the data were saved by an older version, and the data "
+"type of the thesaurus added manually to a template since the conversion is "
+"removed too, so a backup of the database remains recommended."
+msgstr ""
+"Tesauruksen käsitteet muunnetaan takaisin kohteiksi aiemman muunnoksen "
+"peruuttamiseksi. Tunnisteet ja arvot säilytetään, joten linkit pysyvät "
+"toimivina, ja rakenne on edelleen saatavilla skos-arvojen kautta, joten "
+"tesaurus voidaan muuntaa uudelleen. Kytkennät kohdejoukkoihin ja "
+"sivustoihin, muiden lisäosien tiedot ja arvojen tietotyypit palautetaan "
+"muunnoksen yhteydessä tallennetusta varmuuskopiosta. Varoitus: palautus voi "
+"jäädä puutteelliseksi, jos varmuuskopio puuttuu, resurssit ovat muuttuneet "
+"muunnoksen jälkeen tai tiedot on tallennettu vanhemmalla versiolla. Myös "
+"muunnoksen jälkeen malliin käsin lisätty tesauruksen tietotyyppi poistetaan, "
+"joten tietokannan varmuuskopiointi on edelleen suositeltavaa."
 
-#: src/Controller/Admin/ThesaurusController.php:526 src/Controller/Admin/ThesaurusController.php:528
+#: src/Controller/Admin/ThesaurusController.php:597
+#: src/Controller/Admin/ThesaurusController.php:599
 msgid "Fix the data of the concepts"
 msgstr "Korjaa käsitteiden tiedot"
 
-#: src/Controller/Admin/ThesaurusController.php:527
-msgid "The values filled with a concept via a custom vocab use the data type of the thesaurus, the template properties allow it, and the rows that reference a concept as an item (item sets, sites, data of other modules) are removed, like when an item is deleted."
-msgstr "Mukautetun sanaston kautta käsitteellä täytetyt arvot käyttävät tesauruksen tietotyyppiä, mallien ominaisuudet sallivat sen ja käsitteeseen kohteena viittaavat rivit (kohdejoukot, sivustot, muiden lisäosien tiedot) poistetaan samalla tavoin kuin kohdetta poistettaessa."
+#: src/Controller/Admin/ThesaurusController.php:598
+msgid ""
+"The values filled with a concept via a custom vocab use the data type of the "
+"thesaurus, the template properties allow it, and the rows that reference a "
+"concept as an item (item sets, sites, data of other modules) are removed, "
+"like when an item is deleted."
+msgstr ""
+"Mukautetun sanaston kautta käsitteellä täytetyt arvot käyttävät tesauruksen "
+"tietotyyppiä, mallien ominaisuudet sallivat sen ja käsitteeseen kohteena "
+"viittaavat rivit (kohdejoukot, sivustot, muiden lisäosien tiedot) poistetaan "
+"samalla tavoin kuin kohdetta poistettaessa."
 
-#: src/Controller/Admin/ThesaurusController.php:551
+#: src/Controller/Admin/ThesaurusController.php:622
 msgid "Thesaurus to process"
 msgstr "Käsiteltävä tesaurus"
 
-#: src/Controller/Admin/ThesaurusController.php:552
-msgid "The task updates and removes data, so the thesaurus are selected explicitly."
-msgstr "Tehtävä päivittää ja poistaa tietoja, joten käsiteltävät tesaurukset valitaan erikseen."
+#: src/Controller/Admin/ThesaurusController.php:623
+msgid ""
+"The task updates and removes data, so the thesaurus are selected explicitly."
+msgstr ""
+"Tehtävä päivittää ja poistaa tietoja, joten käsiteltävät tesaurukset "
+"valitaan erikseen."
 
-#: src/Controller/Admin/ThesaurusController.php:560
+#: src/Controller/Admin/ThesaurusController.php:631
 msgid "Select thesaurus…"
 msgstr "Valitse tesaurus…"
 
-#: src/Controller/Admin/ThesaurusController.php:585
+#: src/Controller/Admin/ThesaurusController.php:656
 msgid "Restore the assignments to item sets and sites"
 msgstr "Palauta kytkennät kohdejoukkoihin ja sivustoihin"
 
-#: src/Controller/Admin/ThesaurusController.php:618
-msgid "Migrating data types in background: the thesaurus data type is added to the templates using a thesaurus custom vocab ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Tietotyyppejä siirretään taustalla: tesauruksen tietotyyppi lisätään malleihin, jotka käyttävät tesauruksen mukautettua sanastoa ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:689
+msgid ""
+"Migrating data types in background: the thesaurus data type is added to the "
+"templates using a thesaurus custom vocab ({link}job #{job_id}{link_end}, "
+"{link_log}logs{link_end})."
+msgstr ""
+"Tietotyyppejä siirretään taustalla: tesauruksen tietotyyppi lisätään "
+"malleihin, jotka käyttävät tesauruksen mukautettua sanastoa ({link}työ "
+"#{job_id}{link_end}, {link_log}lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:649
-msgid "You may need to reload {link}this page{link_end} a second time to clean indexation of top concepts."
-msgstr "Saatat joutua lataamaan {link}tämän sivun{link_end} uudelleen toisen kerran ylimmän tason käsitteiden indeksoinnin siivoamiseksi."
+#: src/Controller/Admin/ThesaurusController.php:720
+msgid ""
+"You may need to reload {link}this page{link_end} a second time to clean "
+"indexation of top concepts."
+msgstr ""
+"Saatat joutua lataamaan {link}tämän sivun{link_end} uudelleen toisen kerran "
+"ylimmän tason käsitteiden indeksoinnin siivoamiseksi."
 
-#: src/Controller/Admin/ThesaurusController.php:690
+#: src/Controller/Admin/ThesaurusController.php:761
 msgid "Unallowed request."
 msgstr "Pyyntöä ei sallita."
 
-#: src/Controller/Admin/ThesaurusController.php:711
-msgid "The file exceeds the maximum upload size allowed by the server ({size})."
+#: src/Controller/Admin/ThesaurusController.php:782
+msgid ""
+"The file exceeds the maximum upload size allowed by the server ({size})."
 msgstr "Tiedosto ylittää palvelimen salliman enimmäislatauskokoon ({size})."
 
-#: src/Controller/Admin/ThesaurusController.php:722
+#: src/Controller/Admin/ThesaurusController.php:793
 msgid "Wrong request for file."
 msgstr "Virheellinen tiedostopyyntö."
 
-#: src/Controller/Admin/ThesaurusController.php:742
+#: src/Controller/Admin/ThesaurusController.php:813
 msgid "A file or a URL is required."
 msgstr "Tiedosto tai URL-osoite vaaditaan."
 
-#: src/Controller/Admin/ThesaurusController.php:787
+#: src/Controller/Admin/ThesaurusController.php:858
 msgid "Wrong media type (\"{type}\") for file."
 msgstr "Tiedoston mediatyyppi (\"{type}\") on virheellinen."
 
-#: src/Controller/Admin/ThesaurusController.php:793 src/Controller/Admin/ThesaurusController.php:1429
+#: src/Controller/Admin/ThesaurusController.php:864
+#: src/Controller/Admin/ThesaurusController.php:1500
 msgid "The file is empty."
 msgstr "Tiedosto on tyhjä."
 
-#: src/Controller/Admin/ThesaurusController.php:802
+#: src/Controller/Admin/ThesaurusController.php:873
 msgid "Unable to convert the file."
 msgstr "Tiedostoa ei voitu muuntaa."
 
-#: src/Controller/Admin/ThesaurusController.php:867
+#: src/Controller/Admin/ThesaurusController.php:938
 msgid "Convert first a file to get the flat list."
 msgstr "Muunna ensin tiedosto, jotta saat litteän luettelon."
 
-#: src/Controller/Admin/ThesaurusController.php:910
+#: src/Controller/Admin/ThesaurusController.php:981
 msgid "The module Custom Vocab is required to create a custom vocabulary."
 msgstr "Custom Vocab -moduuli vaaditaan mukautetun sanaston luomiseen."
 
-#: src/Controller/Admin/ThesaurusController.php:918
+#: src/Controller/Admin/ThesaurusController.php:989
 msgid "There is no term to create the custom vocabulary."
 msgstr "Mukautetun sanaston luomista varten ei ole termejä."
 
-#: src/Controller/Admin/ThesaurusController.php:930
+#: src/Controller/Admin/ThesaurusController.php:1001
 msgid "Unable to create the custom vocabulary \"{label}\": {message}"
 msgstr "Mukautettua sanastoa \"{label}\" ei voitu luoda: {message}"
 
-#: src/Controller/Admin/ThesaurusController.php:937
+#: src/Controller/Admin/ThesaurusController.php:1008
 msgid "The custom vocabulary \"{label}\" was created with {count} terms."
 msgstr "Mukautettu sanasto \"{label}\" luotiin, ja siinä on {count} termiä."
 
-#: src/Controller/Admin/ThesaurusController.php:966
+#: src/Controller/Admin/ThesaurusController.php:1037
 msgid "The list is empty."
 msgstr "Luettelo on tyhjä."
 
-#: src/Controller/Admin/ThesaurusController.php:1013
-msgid "Structure saved and reindexed ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Rakenne tallennettiin ja indeksoitiin uudelleen ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:1084
+msgid ""
+"Structure saved and reindexed ({link}job #{job_id}{link_end}, {link_log}"
+"logs{link_end})."
+msgstr ""
+"Rakenne tallennettiin ja indeksoitiin uudelleen ({link}työ #{job_id}"
+"{link_end}, {link_log}lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:1017
-msgid "Indexing structure in background. Do not display structure while indexing, else errors may occur ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Rakennetta indeksoidaan taustalla. Älä näytä rakennetta indeksoinnin aikana, sillä muuten voi ilmetä virheitä ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:1088
+msgid ""
+"Indexing structure in background. Do not display structure while indexing, "
+"else errors may occur ({link}job #{job_id}{link_end}, {link_log}"
+"logs{link_end})."
+msgstr ""
+"Rakennetta indeksoidaan taustalla. Älä näytä rakennetta indeksoinnin aikana, "
+"sillä muuten voi ilmetä virheitä ({link}työ #{job_id}{link_end}, {link_log}"
+"lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:1460
+#: src/Controller/Admin/ThesaurusController.php:1531
 msgid "The thesaurus \"{title}\" is created."
 msgstr "Tesaurus \"{title}\" luotiin."
 
-#: src/Controller/Admin/ThesaurusController.php:1467
-msgid "Creation of thesaurus \"{title}\" with {total} lines started ({link}job #{job_id}{link_end}, {link_log}logs{link_end})"
-msgstr "Tesauruksen \"{title}\" luominen {total} rivistä aloitettiin ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})"
+#: src/Controller/Admin/ThesaurusController.php:1538
+msgid ""
+"Creation of thesaurus \"{title}\" with {total} lines started ({link}job "
+"#{job_id}{link_end}, {link_log}logs{link_end})"
+msgstr ""
+"Tesauruksen \"{title}\" luominen {total} rivistä aloitettiin ({link}työ "
+"#{job_id}{link_end}, {link_log}lokit{link_end})"
 
-#: src/Controller/Admin/ThesaurusController.php:1503
-msgid "Updating concepts in background ({link}job #{job_id}{link_end}, {link_log}logs{link_end})."
-msgstr "Käsitteitä päivitetään taustalla ({link}työ #{job_id}{link_end}, {link_log}lokit{link_end})."
+#: src/Controller/Admin/ThesaurusController.php:1574
+msgid ""
+"Updating concepts in background ({link}job #{job_id}{link_end}, {link_log}"
+"logs{link_end})."
+msgstr ""
+"Käsitteitä päivitetään taustalla ({link}työ #{job_id}{link_end}, {link_log}"
+"lokit{link_end})."
 
-#: src/Controller/Admin/ThesaurusController.php:1614
+#: src/Controller/Admin/ThesaurusController.php:1685
 msgid "Unable to fetch the URL: {message}"
 msgstr "URL-osoitetta ei voitu hakea: {message}"
 
-#: src/Controller/Admin/ThesaurusController.php:1622
+#: src/Controller/Admin/ThesaurusController.php:1693
 msgid "Unable to fetch the URL (status {status})."
 msgstr "URL-osoitetta ei voitu hakea (tila {status})."
 
-#: src/Controller/Admin/ThesaurusController.php:1631
+#: src/Controller/Admin/ThesaurusController.php:1702
 msgid "The fetched URL is empty."
 msgstr "Haettu URL-osoite on tyhjä."
 
-#: src/Controller/Admin/ThesaurusController.php:1679
+#: src/Controller/Admin/ThesaurusController.php:1750
 msgid "The php extension \"zlib\" is required to import a gzipped file."
 msgstr "Pakatun gzip-tiedoston tuonti edellyttää PHP-laajennusta \"zlib\"."
 
@@ -1393,20 +1921,33 @@ msgid "Concept successfully deleted"
 msgstr "Käsite poistettiin onnistuneesti"
 
 #: src/Service/Form/Element/CustomVocabSelectFactory.php:21
-msgid "The module CustomVocab is required to use the deprecated custom vocab select."
-msgstr "Vanhentuneen mukautetun sanaston valitsimen käyttö edellyttää CustomVocab-lisäosaa."
+msgid ""
+"The module CustomVocab is required to use the deprecated custom vocab select."
+msgstr ""
+"Vanhentuneen mukautetun sanaston valitsimen käyttö edellyttää CustomVocab-"
+"lisäosaa."
 
 #: src/Stdlib/Thesaurus.php:414
-msgid "Thesaurus based on resource #{resource_id} does not exist or is not available to current user."
-msgstr "Resurssiin #{resource_id} perustuvaa tesaurusta ei ole olemassa tai nykyisellä käyttäjällä ei ole siihen käyttöoikeutta."
+msgid ""
+"Thesaurus based on resource #{resource_id} does not exist or is not "
+"available to current user."
+msgstr ""
+"Resurssiin #{resource_id} perustuvaa tesaurusta ei ole olemassa tai "
+"nykyisellä käyttäjällä ei ole siihen käyttöoikeutta."
 
-#: src/Stdlib/Thesaurus.php:1181 src/Stdlib/Thesaurus.php:1548 src/Stdlib/Thesaurus.php:1576 src/Stdlib/Thesaurus.php:1605 src/Stdlib/Thesaurus.php:1637
+#: src/Stdlib/Thesaurus.php:1181 src/Stdlib/Thesaurus.php:1548
+#: src/Stdlib/Thesaurus.php:1576 src/Stdlib/Thesaurus.php:1605
+#: src/Stdlib/Thesaurus.php:1637
 msgid "There cannot be more than {total} levels of descendants."
 msgstr "Alakäsitetasoja voi olla enintään {total}."
 
 #: src/Stdlib/Thesaurus.php:1310
-msgid "At least one descriptor (\"{title}\") contains the separator \"{value}\". You must change it."
-msgstr "Ainakin yksi kuvailutermi (\"{title}\") sisältää erottimen \"{value}\". Erotin on vaihdettava."
+msgid ""
+"At least one descriptor (\"{title}\") contains the separator \"{value}\". "
+"You must change it."
+msgstr ""
+"Ainakin yksi kuvailutermi (\"{title}\") sisältää erottimen \"{value}\". "
+"Erotin on vaihdettava."
 
 #: src/Stdlib/Thesaurus.php:1497 src/Stdlib/Thesaurus.php:1521
 msgid "There cannot be more than {total} ancestors."
@@ -1415,8 +1956,16 @@ msgstr "Yläkäsitteitä voi olla enintään {total}."
 msgid "SKOS Vocabulary"
 msgstr "SKOS-sanasto"
 
-msgid "An RDF vocabulary for describing the basic structure and content of concept schemes such as thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', other types of controlled vocabulary, and also concept schemes embedded in glossaries and terminologies."
-msgstr "RDF-sanasto käsitejärjestelmien, kuten tesaurusten, luokitusjärjestelmien, asiasanaluetteloiden, taksonomioiden, \"folksonomioiden\" ja muunlaisten kontrolloitujen sanastojen perusrakenteen ja sisällön kuvaamiseen sekä sanastoihin ja terminologioihin sisältyvien käsitejärjestelmien kuvaamiseen."
+msgid ""
+"An RDF vocabulary for describing the basic structure and content of concept "
+"schemes such as thesauri, classification schemes, subject heading lists, "
+"taxonomies, 'folksonomies', other types of controlled vocabulary, and also "
+"concept schemes embedded in glossaries and terminologies."
+msgstr ""
+"RDF-sanasto käsitejärjestelmien, kuten tesaurusten, luokitusjärjestelmien, "
+"asiasanaluetteloiden, taksonomioiden, \"folksonomioiden\" ja muunlaisten "
+"kontrolloitujen sanastojen perusrakenteen ja sisällön kuvaamiseen sekä "
+"sanastoihin ja terminologioihin sisältyvien käsitejärjestelmien kuvaamiseen."
 
 msgid "An idea or notion; a unit of thought."
 msgstr "Ajatus tai mielikuva; ajattelun yksikkö."
@@ -1424,8 +1973,12 @@ msgstr "Ajatus tai mielikuva; ajattelun yksikkö."
 msgid "Concept Scheme"
 msgstr "Käsitejärjestelmä"
 
-msgid "A set of concepts, optionally including statements about semantic relationships between those concepts."
-msgstr "Joukko käsitteitä, johon voi sisältyä väitteitä näiden käsitteiden välisistä semanttisista suhteista."
+msgid ""
+"A set of concepts, optionally including statements about semantic "
+"relationships between those concepts."
+msgstr ""
+"Joukko käsitteitä, johon voi sisältyä väitteitä näiden käsitteiden välisistä "
+"semanttisista suhteista."
 
 msgid "A meaningful collection of concepts."
 msgstr "Merkityksellinen käsitteiden kokoelma."
@@ -1433,26 +1986,42 @@ msgstr "Merkityksellinen käsitteiden kokoelma."
 msgid "Ordered Collection"
 msgstr "Järjestetty kokoelma"
 
-msgid "An ordered collection of concepts, where both the grouping and the ordering are meaningful."
-msgstr "Järjestetty käsitteiden kokoelma, jossa sekä ryhmittely että järjestys ovat merkityksellisiä."
+msgid ""
+"An ordered collection of concepts, where both the grouping and the ordering "
+"are meaningful."
+msgstr ""
+"Järjestetty käsitteiden kokoelma, jossa sekä ryhmittely että järjestys ovat "
+"merkityksellisiä."
 
 msgid "is in scheme"
 msgstr "kuuluu käsitejärjestelmään"
 
-msgid "Relates a resource (for example a concept) to a concept scheme in which it is included."
-msgstr "Liittää resurssin (esimerkiksi käsitteen) käsitejärjestelmään, johon se sisältyy."
+msgid ""
+"Relates a resource (for example a concept) to a concept scheme in which it "
+"is included."
+msgstr ""
+"Liittää resurssin (esimerkiksi käsitteen) käsitejärjestelmään, johon se "
+"sisältyy."
 
 msgid "has top concept"
 msgstr "sisältää ylimmän tason käsitteen"
 
-msgid "Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies."
-msgstr "Liittää käytännön mukaisesti käsitejärjestelmän käsitteeseen, joka on kyseisen järjestelmän laajempi–suppeampi-käsitehierarkian ylimmällä tasolla ja toimii hierarkian lähtökohtana."
+msgid ""
+"Relates, by convention, a concept scheme to a concept which is topmost in "
+"the broader/narrower concept hierarchies for that scheme, providing an entry "
+"point to these hierarchies."
+msgstr ""
+"Liittää käytännön mukaisesti käsitejärjestelmän käsitteeseen, joka on "
+"kyseisen järjestelmän laajempi–suppeampi-käsitehierarkian ylimmällä tasolla "
+"ja toimii hierarkian lähtökohtana."
 
 msgid "is top concept in scheme"
 msgstr "on käsitejärjestelmän ylimmän tason käsite"
 
-msgid "Relates a concept to the concept scheme that it is a top level concept of."
-msgstr "Liittää käsitteen käsitejärjestelmään, jonka ylimmän tason käsite se on."
+msgid ""
+"Relates a concept to the concept scheme that it is a top level concept of."
+msgstr ""
+"Liittää käsitteen käsitejärjestelmään, jonka ylimmän tason käsite se on."
 
 msgid "preferred label"
 msgstr "ensisijainen nimike"
@@ -1469,14 +2038,25 @@ msgstr "Resurssin vaihtoehtoinen leksikaalinen nimike."
 msgid "hidden label"
 msgstr "piilotettu nimike"
 
-msgid "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations."
-msgstr "Resurssin leksikaalinen nimike, joka tulisi piilottaa resurssin visuaalisissa esityksissä mutta jonka tulisi silti olla käytettävissä vapaatekstihaussa."
+msgid ""
+"A lexical label for a resource that should be hidden when generating visual "
+"displays of the resource, but should still be accessible to free text search "
+"operations."
+msgstr ""
+"Resurssin leksikaalinen nimike, joka tulisi piilottaa resurssin "
+"visuaalisissa esityksissä mutta jonka tulisi silti olla käytettävissä "
+"vapaatekstihaussa."
 
 msgid "notation"
 msgstr "notaatio"
 
-msgid "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."
-msgstr "Notaatio eli luokituskoodi on merkkijono, kuten \"T58.5\" tai \"303.4833\", jolla käsite yksilöidään annetun käsitejärjestelmän piirissä."
+msgid ""
+"A notation, also known as classification code, is a string of characters "
+"such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within "
+"the scope of a given concept scheme."
+msgstr ""
+"Notaatio eli luokituskoodi on merkkijono, kuten \"T58.5\" tai \"303.4833\", "
+"jolla käsite yksilöidään annetun käsitejärjestelmän piirissä."
 
 msgid "note"
 msgstr "huomautus"
@@ -1518,7 +2098,8 @@ msgid "scope note"
 msgstr "käyttöhuomautus"
 
 msgid "A note that helps to clarify the meaning and/or the use of a concept."
-msgstr "Huomautus, joka auttaa selventämään käsitteen merkitystä ja/tai käyttöä."
+msgstr ""
+"Huomautus, joka auttaa selventämään käsitteen merkitystä ja/tai käyttöä."
 
 msgid "is in semantic relation with"
 msgstr "on semanttisessa suhteessa"
@@ -1541,20 +2122,28 @@ msgstr "Liittää käsitteen merkitykseltään tarkempaan käsitteeseen."
 msgid "has related"
 msgstr "liittyvä käsite"
 
-msgid "Relates a concept to a concept with which there is an associative semantic relationship."
-msgstr "Liittää käsitteen käsitteeseen, jonka kanssa sillä on assosiatiivinen semanttinen suhde."
+msgid ""
+"Relates a concept to a concept with which there is an associative semantic "
+"relationship."
+msgstr ""
+"Liittää käsitteen käsitteeseen, jonka kanssa sillä on assosiatiivinen "
+"semanttinen suhde."
 
 msgid "has broader transitive"
 msgstr "transitiivinen laajempi käsite"
 
 msgid "skos:broaderTransitive is a transitive superproperty of skos:broader."
-msgstr "skos:broaderTransitive on ominaisuuden skos:broader transitiivinen yläominaisuus."
+msgstr ""
+"skos:broaderTransitive on ominaisuuden skos:broader transitiivinen "
+"yläominaisuus."
 
 msgid "has narrower transitive"
 msgstr "transitiivinen suppeampi käsite"
 
 msgid "skos:narrowerTransitive is a transitive superproperty of skos:narrower."
-msgstr "skos:narrowerTransitive on ominaisuuden skos:narrower transitiivinen yläominaisuus."
+msgstr ""
+"skos:narrowerTransitive on ominaisuuden skos:narrower transitiivinen "
+"yläominaisuus."
 
 msgid "has member"
 msgstr "sisältää jäsenen"
@@ -1571,44 +2160,104 @@ msgstr "Liittää järjestetyn kokoelman sen jäsenet sisältävään RDF-luette
 msgid "is in mapping relation with"
 msgstr "on vastaavuussuhteessa"
 
-msgid "Relates two concepts coming, by convention, from different schemes, and that have comparable meanings"
-msgstr "Liittää kaksi käsitettä, jotka ovat käytännön mukaisesti eri käsitejärjestelmistä ja joilla on vertailukelpoiset merkitykset"
+msgid ""
+"Relates two concepts coming, by convention, from different schemes, and that "
+"have comparable meanings"
+msgstr ""
+"Liittää kaksi käsitettä, jotka ovat käytännön mukaisesti eri "
+"käsitejärjestelmistä ja joilla on vertailukelpoiset merkitykset"
 
 msgid "has broader match"
 msgstr "laajempi vastaavuus"
 
-msgid "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."
-msgstr "skos:broadMatch ilmaisee hierarkkisen vastaavuuslinkin kahden eri käsitejärjestelmissä olevan käsiteresurssin välillä."
+msgid ""
+"skos:broadMatch is used to state a hierarchical mapping link between two "
+"conceptual resources in different concept schemes."
+msgstr ""
+"skos:broadMatch ilmaisee hierarkkisen vastaavuuslinkin kahden eri "
+"käsitejärjestelmissä olevan käsiteresurssin välillä."
 
 msgid "has narrower match"
 msgstr "suppeampi vastaavuus"
 
-msgid "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."
-msgstr "skos:narrowMatch ilmaisee hierarkkisen vastaavuuslinkin kahden eri käsitejärjestelmissä olevan käsiteresurssin välillä."
+msgid ""
+"skos:narrowMatch is used to state a hierarchical mapping link between two "
+"conceptual resources in different concept schemes."
+msgstr ""
+"skos:narrowMatch ilmaisee hierarkkisen vastaavuuslinkin kahden eri "
+"käsitejärjestelmissä olevan käsiteresurssin välillä."
 
 msgid "has related match"
 msgstr "liittyvä vastaavuus"
 
-msgid "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes."
-msgstr "skos:relatedMatch ilmaisee assosiatiivisen vastaavuuslinkin kahden eri käsitejärjestelmissä olevan käsiteresurssin välillä."
+msgid ""
+"skos:relatedMatch is used to state an associative mapping link between two "
+"conceptual resources in different concept schemes."
+msgstr ""
+"skos:relatedMatch ilmaisee assosiatiivisen vastaavuuslinkin kahden eri "
+"käsitejärjestelmissä olevan käsiteresurssin välillä."
 
 msgid "has exact match"
 msgstr "tarkka vastaavuus"
 
-msgid "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch."
-msgstr "skos:exactMatch yhdistää kaksi käsitettä ja ilmaisee vahvaa luottamusta siihen, että käsitteitä voidaan käyttää keskenään vaihdettavasti monenlaisissa tiedonhaun sovelluksissa. skos:exactMatch on transitiivinen ominaisuus ja ominaisuuden skos:closeMatch aliominaisuus."
+msgid ""
+"skos:exactMatch is used to link two concepts, indicating a high degree of "
+"confidence that the concepts can be used interchangeably across a wide range "
+"of information retrieval applications. skos:exactMatch is a transitive "
+"property, and is a sub-property of skos:closeMatch."
+msgstr ""
+"skos:exactMatch yhdistää kaksi käsitettä ja ilmaisee vahvaa luottamusta "
+"siihen, että käsitteitä voidaan käyttää keskenään vaihdettavasti "
+"monenlaisissa tiedonhaun sovelluksissa. skos:exactMatch on transitiivinen "
+"ominaisuus ja ominaisuuden skos:closeMatch aliominaisuus."
 
 msgid "has close match"
 msgstr "läheinen vastaavuus"
 
-msgid "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property."
-msgstr "skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän samanlaisia, jotta niitä voidaan käyttää keskenään vaihdettavasti joissakin tiedonhaun sovelluksissa. Jotta vältetään \"yhdistelmävirheiden\" mahdollisuus yhdistettäessä vastaavuuksia useamman kuin kahden käsitejärjestelmän välillä, ominaisuutta skos:closeMatch ei ole määritelty transitiiviseksi."
+msgid ""
+"skos:closeMatch is used to link two concepts that are sufficiently similar "
+"that they can be used interchangeably in some information retrieval "
+"applications. In order to avoid the possibility of \"compound errors\" when "
+"combining mappings across more than two concept schemes, skos:closeMatch is "
+"not declared to be a transitive property."
+msgstr ""
+"skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän samanlaisia, "
+"jotta niitä voidaan käyttää keskenään vaihdettavasti joissakin tiedonhaun "
+"sovelluksissa. Jotta vältetään \"yhdistelmävirheiden\" mahdollisuus "
+"yhdistettäessä vastaavuuksia useamman kuin kahden käsitejärjestelmän "
+"välillä, ominaisuutta skos:closeMatch ei ole määritelty transitiiviseksi."
+
+#~ msgid ""
+#~ "The structure of a thesaurus made of items cannot be saved here: convert "
+#~ "it into concepts, or edit the values skos:broader and skos:topConceptOf "
+#~ "of the items."
+#~ msgstr ""
+#~ "Sisällöistä koostuvan sanaston rakennetta ei voi tallentaa tässä: muunna "
+#~ "se käsitteiksi tai muokkaa sisältöjen arvoja skos:broader ja "
+#~ "skos:topConceptOf."
+
+#~ msgid ""
+#~ "The item set of a thesaurus is a standard one now, identified via the "
+#~ "scheme it contains, not via a class. It is recommended to remove the "
+#~ "classes \"skos:Collection\" and \"skos:OrderedCollection\" from the "
+#~ "{count} item sets that use them, because they will be removed "
+#~ "automatically in a future version."
+#~ msgstr ""
+#~ "Tesauruksen kohdejoukko on nyt tavallinen kohdejoukko, joka tunnistetaan "
+#~ "sen sisältämän käsitejärjestelmän eikä luokan perusteella. On "
+#~ "suositeltavaa poistaa luokat \"skos:Collection\" ja "
+#~ "\"skos:OrderedCollection\" niitä käyttävistä {count} kohdejoukosta, koska "
+#~ "ne poistetaan automaattisesti tulevassa versiossa."
 
 #~ msgid "Select a concept"
 #~ msgstr "Valitse käsite"
 
-#~ msgid "It is recommended to install module CustomVocab to take full advantage of this module."
-#~ msgstr "CustomVocab-lisäosan asentaminen on suositeltavaa, jotta saat tästä lisäosasta täyden hyödyn."
+#~ msgid ""
+#~ "It is recommended to install module CustomVocab to take full advantage of "
+#~ "this module."
+#~ msgstr ""
+#~ "CustomVocab-lisäosan asentaminen on suositeltavaa, jotta saat tästä "
+#~ "lisäosasta täyden hyödyn."
 
 #~ msgid "Thesaurus: Index thesaurus"
 #~ msgstr "Tesaurus: Indeksoi tesaurus"
@@ -1622,11 +2271,12 @@ msgstr "skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän sam
 #~ msgid "Root concept"
 #~ msgstr "Juurikäsite"
 
-#~ msgid "Thesaurus #{item_id} has a missing root for item #{item_id_2}."
-#~ msgstr "Tesauruksesta #{item_id} puuttuu juurikohde kohteelle #{item_id_2}."
-
-#~ msgid "Thesaurus \"{title}\" (#{item_id}) indexed (full thesaurus: #{thesaurus_id})."
-#~ msgstr "Tesaurus \"{title}\" (#{item_id}) indeksoitiin (koko tesaurus: #{thesaurus_id})."
+#~ msgid ""
+#~ "Thesaurus \"{title}\" (#{item_id}) indexed (full thesaurus: "
+#~ "#{thesaurus_id})."
+#~ msgstr ""
+#~ "Tesaurus \"{title}\" (#{item_id}) indeksoitiin (koko tesaurus: "
+#~ "#{thesaurus_id})."
 
 #~ msgid "Thesaurus #{item_id} has no top concepts."
 #~ msgstr "Tesauruksella #{item_id} ei ole ylimmän tason käsitteitä."
@@ -1643,8 +2293,13 @@ msgstr "skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän sam
 #~ msgid "Create the linked custom vocabulary (item set)"
 #~ msgstr "Luo linkitetty mukautettu sanasto (kohdejoukko)"
 
-#~ msgid "Optional: the thesaurus data type does not require it. It is kept as a complement for compatibility with the custom vocab."
-#~ msgstr "Valinnainen: tesauruksen tietotyyppi ei edellytä sitä. Se säilytetään täydentävänä vaihtoehtona yhteensopivuuden varmistamiseksi mukautetun sanaston kanssa."
+#~ msgid ""
+#~ "Optional: the thesaurus data type does not require it. It is kept as a "
+#~ "complement for compatibility with the custom vocab."
+#~ msgstr ""
+#~ "Valinnainen: tesauruksen tietotyyppi ei edellytä sitä. Se säilytetään "
+#~ "täydentävänä vaihtoehtona yhteensopivuuden varmistamiseksi mukautetun "
+#~ "sanaston kanssa."
 
 #~ msgid "A term must be an item."
 #~ msgstr "Termin on oltava kohde."
@@ -1656,7 +2311,8 @@ msgstr "skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän sam
 #~ msgstr "Tämä kohde on jo termi tässä käsitejärjestelmässä."
 
 #~ msgid "The scheme of the broader term must be the same than term one."
-#~ msgstr "Laajemman termin käsitejärjestelmän on oltava sama kuin tämän termin."
+#~ msgstr ""
+#~ "Laajemman termin käsitejärjestelmän on oltava sama kuin tämän termin."
 
 #~ msgid "A term must not be a ancestor of itself."
 #~ msgstr "Termi ei voi olla itsensä yläkäsite."
@@ -1669,8 +2325,16 @@ msgstr "skos:closeMatch yhdistää kaksi käsitettä, jotka ovat riittävän sam
 #~ msgid "There cannot be more than %d levels of descendants."
 #~ msgstr "Alakäsitetasoja voi olla enintään %d."
 
-#~ msgid "The thesaurus has no item set with class \"skos:Collection\" or \"skos:OrderedCollection\"."
-#~ msgstr "Tesauruksella ei ole kohdejoukkoa, jonka luokka on \"skos:Collection\" tai \"skos:OrderedCollection\"."
+#~ msgid ""
+#~ "The thesaurus has no item set with class \"skos:Collection\" or "
+#~ "\"skos:OrderedCollection\"."
+#~ msgstr ""
+#~ "Tesauruksella ei ole kohdejoukkoa, jonka luokka on \"skos:Collection\" "
+#~ "tai \"skos:OrderedCollection\"."
 
-#~ msgid "Thesaurus based on item #{item_id} does not exist or is not available to current user."
-#~ msgstr "Kohteeseen #{item_id} perustuvaa tesaurusta ei ole olemassa tai nykyisellä käyttäjällä ei ole siihen käyttöoikeutta."
+#~ msgid ""
+#~ "Thesaurus based on item #{item_id} does not exist or is not available to "
+#~ "current user."
+#~ msgstr ""
+#~ "Kohteeseen #{item_id} perustuvaa tesaurusta ei ole olemassa tai "
+#~ "nykyisellä käyttäjällä ei ole siihen käyttöoikeutta."

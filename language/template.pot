@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,20 +76,20 @@ msgstr ""
 msgid "is"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:577
+#: src/Controller/Admin/ThesaurusController.php:648
 msgid ""
 "The current data are kept and completed by the last backup of each "
 "thesaurus: only the missing rows and the data types unchanged since the "
 "conversion are restored. Backups: {list}."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:580
+#: src/Controller/Admin/ThesaurusController.php:651
 msgid ""
 "There is no backup: the assignments to item sets and sites and the data "
 "types of the values will not be restored."
 msgstr ""
 
-#: src/DataType/Resource/Concept.php:53
+#: src/DataType/Resource/Concept.php:65
 #: view/common/data-type/resource-concept.phtml:20
 #: view/thesaurus/admin/thesaurus/browse-concepts.phtml:21
 msgid "Concepts"
@@ -108,12 +108,12 @@ msgid "Browse the thesaurus"
 msgstr ""
 
 #: view/common/data-type/thesaurus.phtml:24
-#: view/thesaurus/admin/thesaurus/structure.phtml:69
+#: view/thesaurus/admin/thesaurus/structure.phtml:70
 msgid "Open all"
 msgstr ""
 
 #: view/common/data-type/thesaurus.phtml:25
-#: view/thesaurus/admin/thesaurus/structure.phtml:69
+#: view/thesaurus/admin/thesaurus/structure.phtml:70
 msgid "Close all"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgid "New thesaurus"
 msgstr ""
 
 #: view/thesaurus/admin/thesaurus/browse-concepts.phtml:29
-#: view/thesaurus/admin/thesaurus/structure.phtml:53
+#: view/thesaurus/admin/thesaurus/structure.phtml:54
 msgid "Add concept"
 msgstr ""
 
@@ -213,8 +213,8 @@ msgid "Tree"
 msgstr ""
 
 #: view/thesaurus/admin/thesaurus/browse-concepts.phtml:33
-#: view/thesaurus/admin/thesaurus/structure.phtml:57
-#: view/thesaurus/admin/thesaurus/structure.phtml:63
+#: view/thesaurus/admin/thesaurus/structure.phtml:58
+#: view/thesaurus/admin/thesaurus/structure.phtml:64
 msgid "Edit thesaurus"
 msgstr ""
 
@@ -345,11 +345,11 @@ msgid ""
 "the logs of the job."
 msgstr ""
 
-#: view/thesaurus/admin/thesaurus/structure.phtml:55
+#: view/thesaurus/admin/thesaurus/structure.phtml:56
 msgid "Update and reindex"
 msgstr ""
 
-#: view/thesaurus/admin/thesaurus/structure.phtml:56
+#: view/thesaurus/admin/thesaurus/structure.phtml:57
 msgid "Edit structure"
 msgstr ""
 
@@ -443,16 +443,7 @@ msgid ""
 "concepts\" converts the thesaurus you select."
 msgstr ""
 
-#: data/scripts/upgrade.php:420
-msgid ""
-"The item set of a thesaurus is a standard one now, identified via the scheme "
-"it contains, not via a class. It is recommended to remove the classes "
-"\"skos:Collection\" and \"skos:OrderedCollection\" from the {count} item "
-"sets that use them, because they will be removed automatically in a future "
-"version."
-msgstr ""
-
-#: data/scripts/upgrade.php:480
+#: data/scripts/upgrade.php:459
 msgid ""
 "Some data of the concepts should be fixed: {count_values} values filled via "
 "a custom vocab, {count_templates} template properties and {count_references} "
@@ -460,12 +451,31 @@ msgid ""
 "concepts\" on each thesaurus to process: {thesaurus}."
 msgstr ""
 
-#: data/scripts/upgrade.php:523
+#: data/scripts/upgrade.php:502
 msgid ""
 "The data type of the items was restored in {count} template properties, "
 "because some concepts of this site are items. If you do not need the "
 "concepts as items, the task \"Convert items into concepts\" converts the "
 "thesaurus you select."
+msgstr ""
+
+#: data/scripts/upgrade.php:638
+msgid ""
+"The classes \"skos:Collection\" and \"skos:OrderedCollection\" of {count} "
+"item sets are kept, because they are used: {places}. Check these places, "
+"then remove the classes from the item sets."
+msgstr ""
+
+#: data/scripts/upgrade.php:651
+msgid ""
+"Thesaurus: the class {class} was removed from the item set #{item_set_id}."
+msgstr ""
+
+#: data/scripts/upgrade.php:656
+msgid ""
+"The classes \"skos:Collection\" and \"skos:OrderedCollection\" were removed "
+"from {count} item sets of thesaurus, that are identified via their scheme: "
+"{item_set_ids}. The changes are logged."
 msgstr ""
 
 #: Module.php:164
@@ -615,184 +625,192 @@ msgid ""
 "{link}Edit settings{link_end}."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:93
+#: src/Job/CreateThesaurus.php:94
 msgid "A name is required to create a thesaurus."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:113
+#: src/Job/CreateThesaurus.php:114
 msgid "The format of the file is undetermined."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:122
+#: src/Job/CreateThesaurus.php:123
 msgid "A list of concepts is required to create a thesaurus."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:131 src/Job/UpdateConcepts.php:65
+#: src/Job/CreateThesaurus.php:132 src/Job/UpdateConcepts.php:65
 msgid ""
 "A preferred label with the descriptor or the full path is required to fill "
 "concepts."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:140
-#: src/Controller/Admin/ThesaurusController.php:768
+#: src/Job/CreateThesaurus.php:141
+#: src/Controller/Admin/ThesaurusController.php:839
 msgid ""
 "The input format is defined as containing codes, but no codes are defined."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:176
+#: src/Job/CreateThesaurus.php:149
+msgid "The thesaurus cannot be created: the arguments are invalid."
+msgstr ""
+
+#: src/Job/CreateThesaurus.php:178
 msgid "The property {property} for descriptor is not managed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:184 src/Job/UpdateConcepts.php:140
+#: src/Job/CreateThesaurus.php:184 src/Job/UpdateConcepts.php:135
 msgid "The property \"{property}\" for path is not managed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:192 src/Job/UpdateConcepts.php:147
+#: src/Job/CreateThesaurus.php:190 src/Job/UpdateConcepts.php:141
 msgid "The property \"{property}\" for ascendance is not managed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:200
+#: src/Job/CreateThesaurus.php:196
 msgid "Processing {count} descriptors in three steps."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:259
+#: src/Job/CreateThesaurus.php:255
 msgid "Step 1/3: creation of {count} descriptors."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:298
+#: src/Job/CreateThesaurus.php:294
 msgid "Step 2/3: creation of relations between descriptors."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:306
+#: src/Job/CreateThesaurus.php:302
 msgid "{count}/{total} descriptors completed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:343
+#: src/Job/CreateThesaurus.php:339
 msgid "Step 3/3: indexation of new thesaurus."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:363
+#: src/Job/CreateThesaurus.php:359
 msgid "The linked custom vocabulary \"{label}\" was created."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:368
+#: src/Job/CreateThesaurus.php:364
 msgid "Unable to create the linked custom vocabulary \"{label}\": {message}"
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:375
+#: src/Job/CreateThesaurus.php:371
 msgid "The thesaurus \"{name}\" is ready, with {count} descriptors."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:456
+#: src/Job/CreateThesaurus.php:452
 msgid ""
 "The line \"{string} has the code \"{code}\", but there is no previous "
 "descriptor to apply to it. It is skipped."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:531
+#: src/Job/CreateThesaurus.php:527
 msgid "The job was stopped. {count}/{total} lines processed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:542 src/Job/CreateThesaurus.php:908
-#: src/Job/UpdateConcepts.php:200
+#: src/Job/CreateThesaurus.php:538 src/Job/CreateThesaurus.php:904
+#: src/Job/UpdateConcepts.php:190
 msgid "{count}/{total} descriptors processed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:684 src/Job/CreateThesaurus.php:688
+#: src/Job/CreateThesaurus.php:680 src/Job/CreateThesaurus.php:684
 msgid "total"
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:814
+#: src/Job/CreateThesaurus.php:810
 msgid ""
 "Some properties of other vocabularies are not present in Omeka and were "
 "skipped: {list}."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:885
+#: src/Job/CreateThesaurus.php:881
 msgid "After first step, {count} descriptors can be processed."
 msgstr ""
 
-#: src/Job/CreateThesaurus.php:897 src/Job/UpdateConcepts.php:192
+#: src/Job/CreateThesaurus.php:893 src/Job/UpdateConcepts.php:182
 msgid "The job  was stopped. {count}/{total} descriptors processed."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:86 src/Job/UpdateConcepts.php:55
+#: src/Job/UpdateStructure.php:87 src/Job/UpdateConcepts.php:56
 msgid "No thesaurus specified."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:94 src/Job/UpdateConcepts.php:82
-#: src/Job/IndexThesaurus.php:117
+#: src/Job/UpdateStructure.php:94 src/Job/UpdateConcepts.php:81
+#: src/Job/IndexThesaurus.php:116
 msgid "Thesaurus #{item_id} not found."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:106 src/Job/UpdateConcepts.php:94
+#: src/Job/UpdateStructure.php:105 src/Job/UpdateConcepts.php:92
 msgid "Item #{item_id} is not a thesaurus."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:122
+#: src/Job/UpdateStructure.php:120
 msgid ""
 "The thesaurus \"{title}\" (#{item_id}) is empty. No process can be done for "
 "now. Include concepts in thesaurus first."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:129
+#: src/Job/UpdateStructure.php:127
 msgid "Starting restructuration of thesaurus \"{title}\" (#{item_id}) ."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:142
+#: src/Job/UpdateStructure.php:140
 msgid ""
 "Concepts were restructured and reindexed for thesaurus \"{title}\" "
 "(#{item_id}) ."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:147
+#: src/Job/UpdateStructure.php:145
 msgid ""
 "An error occurred. Ended restructuration of thesaurus \"{title}\" "
 "(#{item_id}) ."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:177
+#: src/Job/UpdateStructure.php:175
 msgid "Missing id or parent key for id #{item_id}."
 msgstr ""
 
-#: src/Job/UpdateStructure.php:222
+#: src/Job/UpdateStructure.php:229
 msgid "The thesaurus is now empty."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:74
+#: src/Job/UpdateStructure.php:630
+msgid "The structure of the thesaurus #{item_id} cannot be saved: {message}"
+msgstr ""
+
+#: src/Job/UpdateConcepts.php:73
 msgid "No defined property for path or ascendance, so nothing to fill."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:109
+#: src/Job/UpdateConcepts.php:106
 msgid "The mode \"{mode}\" is not supported."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:133
+#: src/Job/UpdateConcepts.php:129
 msgid "The property \"{property}\" for descriptor is not managed."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:161
+#: src/Job/UpdateConcepts.php:154
 msgid ""
 "The property to use as a title is not set in the template Thesaurus Concept."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:167
+#: src/Job/UpdateConcepts.php:159
 msgid ""
 "To update data, the property used as a title in the template \"Thesaurus "
 "Concept\" must be \"skos:prefLabel\", not \"{property}\"."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:174
+#: src/Job/UpdateConcepts.php:165
 msgid ""
 "To update data, the descriptor must be the preferred label, not \"{property}"
 "\"."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:181
+#: src/Job/UpdateConcepts.php:171
 msgid "Updating {count} descriptors."
 msgstr ""
 
-#: src/Job/UpdateConcepts.php:274
+#: src/Job/UpdateConcepts.php:264
 msgid ""
 "Concepts were updated and reindexed for thesaurus \"{title}\" (#{item_id})."
 msgstr ""
@@ -801,93 +819,97 @@ msgstr ""
 msgid "No thesaurus to process: select the thesaurus to fix."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:70
+#: src/Job/FixConceptReferences.php:69
 msgid ""
 "Unable to save the rows referencing the concepts as items and the data types "
 "of the values, so the data are not fixed."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:75
+#: src/Job/FixConceptReferences.php:73
 msgid ""
 "The rows referencing the concepts as items and the data types of the values "
 "were saved in the backup #{backup_id}."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:83
+#: src/Job/FixConceptReferences.php:81
 msgid ""
 "{count} values pointing to a concept via a custom vocab now use the data "
 "type of the thesaurus."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:91 src/Job/ConvertItemsToConcepts.php:131
+#: src/Job/FixConceptReferences.php:89 src/Job/ConvertItemsToConcepts.php:142
 msgid ""
 "The data type of the thesaurus was added to {count} template properties used "
 "by values of concepts."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:99
+#: src/Job/FixConceptReferences.php:97
 msgid "{count} rows referencing a concept as an item were removed or reset."
 msgstr ""
 
-#: src/Job/FixConceptReferences.php:105
+#: src/Job/FixConceptReferences.php:103
 msgid "The {count} thesaurus were processed (#{scheme_ids})."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:83
+#: src/Job/ConvertItemsToConcepts.php:88
 msgid "The property {term} is not available: the vocabulary skos is required."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:94 src/Job/ConvertConceptsToItems.php:62
+#: src/Job/ConvertItemsToConcepts.php:98 src/Job/ConvertConceptsToItems.php:62
 msgid "No thesaurus to convert: select the thesaurus to process."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:108
+#: src/Job/ConvertItemsToConcepts.php:112
 msgid "The job was stopped: {total} concepts were converted."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:122
+#: src/Job/ConvertItemsToConcepts.php:126
+msgid "No thesaurus was converted: {count} thesaurus failed."
+msgstr ""
+
+#: src/Job/ConvertItemsToConcepts.php:133
 msgid "No item to convert into concept: the thesaurus are up to date."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:154
+#: src/Job/ConvertItemsToConcepts.php:165
 msgid ""
 "{total} items were converted into concepts and the thesaurus were reindexed."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:196
+#: src/Job/ConvertItemsToConcepts.php:207
 msgid "The thesaurus #{item_id} does not exist or is not an item."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:226
+#: src/Job/ConvertItemsToConcepts.php:237
 msgid ""
 "The conversion of the thesaurus #{item_id} is not possible: {count} items "
 "have media (#{item_ids}). Remove the media or exclude these items from the "
 "thesaurus first."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:307
+#: src/Job/ConvertItemsToConcepts.php:320
 msgid "Thesaurus #{item_id}: {count} items were converted into concepts."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:339
+#: src/Job/ConvertItemsToConcepts.php:352
 msgid "Thesaurus #{item_id}: {message}"
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:346
+#: src/Job/ConvertItemsToConcepts.php:359
 msgid ""
 "Thesaurus #{item_id}: unable to save the {count} rows referencing the items "
 "and the data types of {count_values} values, so the thesaurus is not "
 "converted."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:353
+#: src/Job/ConvertItemsToConcepts.php:366
 msgid ""
 "Thesaurus #{item_id}: {count} rows referencing the items and the data types "
 "of {count_values} values were saved in the backup #{backup_id}, so the "
 "conversion can be reverted."
 msgstr ""
 
-#: src/Job/ConvertItemsToConcepts.php:392
+#: src/Job/ConvertItemsToConcepts.php:405
 msgid "All the concepts are converted: the old index table was removed."
 msgstr ""
 
@@ -895,19 +917,19 @@ msgstr ""
 msgid "No thesaurus in the database."
 msgstr ""
 
-#: src/Job/IndexThesaurus.php:124
+#: src/Job/IndexThesaurus.php:123
 msgid "Starting indexing of thesaurus \"{title}\" (#{item_id})."
 msgstr ""
 
-#: src/Job/IndexThesaurus.php:136
+#: src/Job/IndexThesaurus.php:135
 msgid "Thesaurus \"{title}\" (#{item_id}) not indexed."
 msgstr ""
 
-#: src/Job/IndexThesaurus.php:174
+#: src/Job/IndexThesaurus.php:173
 msgid "Thesaurus #{item_id} has a missing top concept for item #{item_id_2}."
 msgstr ""
 
-#: src/Job/IndexThesaurus.php:214
+#: src/Job/IndexThesaurus.php:213
 msgid ""
 "Thesaurus \"{title}\" (#{item_id}) is made of items: its structure is read "
 "from the skos values, so there is no index to build. If you do not need the "
@@ -915,7 +937,7 @@ msgid ""
 "into a dedicated resource type."
 msgstr ""
 
-#: src/Job/IndexThesaurus.php:221
+#: src/Job/IndexThesaurus.php:220
 msgid "Thesaurus \"{title}\" (#{item_id}) indexed: {count} concepts."
 msgstr ""
 
@@ -1375,82 +1397,82 @@ msgstr ""
 msgid "A concept cannot be an ancestor of itself."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:96
+#: src/Controller/Admin/ThesaurusController.php:161
 msgid "thesaurus"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:118
+#: src/Controller/Admin/ThesaurusController.php:183
 msgid "The item #{item_id} is not available."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:126
+#: src/Controller/Admin/ThesaurusController.php:191
 msgid "The item #{item_id} does not belong to a thesaurus."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:135
+#: src/Controller/Admin/ThesaurusController.php:200
 msgid "Thesaurus scheme successfully deleted"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:150
+#: src/Controller/Admin/ThesaurusController.php:215
 msgid "Full thesaurus successfully deleted"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:151
+#: src/Controller/Admin/ThesaurusController.php:216
 msgid "Full thesaurus and item set successfully deleted"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:196
+#: src/Controller/Admin/ThesaurusController.php:261
 msgid "Item #{item_id} is not a skos scheme and is not a thesaurus."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:286
-#: src/Controller/Admin/ThesaurusController.php:301
+#: src/Controller/Admin/ThesaurusController.php:357
+#: src/Controller/Admin/ThesaurusController.php:372
 msgid "User is not allowed to batch edit thesaurus."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:329
+#: src/Controller/Admin/ThesaurusController.php:400
 msgid "id"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:351
+#: src/Controller/Admin/ThesaurusController.php:422
 msgid ""
 "Indexing concepts in background ({link}job #{job_id}{link_end}, {link_log}"
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:385
-#: src/Controller/Admin/ThesaurusController.php:421
+#: src/Controller/Admin/ThesaurusController.php:456
+#: src/Controller/Admin/ThesaurusController.php:492
 msgid "Select the thesaurus to convert."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:393
+#: src/Controller/Admin/ThesaurusController.php:464
 msgid ""
 "Converting items into concepts in background ({link}job #{job_id}{link_end}, "
 "{link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:432
+#: src/Controller/Admin/ThesaurusController.php:503
 msgid ""
 "Converting concepts into items in background ({link}job #{job_id}{link_end}, "
 "{link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:460
+#: src/Controller/Admin/ThesaurusController.php:531
 msgid "Select the thesaurus to fix."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:468
+#: src/Controller/Admin/ThesaurusController.php:539
 msgid ""
 "Fixing the data of the concepts in background ({link}job #{job_id}"
 "{link_end}, {link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:508
-#: src/Controller/Admin/ThesaurusController.php:510
+#: src/Controller/Admin/ThesaurusController.php:579
+#: src/Controller/Admin/ThesaurusController.php:581
 msgid "Migrate data types"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:509
+#: src/Controller/Admin/ThesaurusController.php:580
 msgid ""
 "The data type \"thesaurus\" is added to the resource templates and to the "
 "configs that use the custom vocab of a thesaurus, so the concepts can be "
@@ -1458,12 +1480,12 @@ msgid ""
 "values are not modified."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:513
-#: src/Controller/Admin/ThesaurusController.php:515
+#: src/Controller/Admin/ThesaurusController.php:584
+#: src/Controller/Admin/ThesaurusController.php:586
 msgid "Convert items into concepts"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:514
+#: src/Controller/Admin/ThesaurusController.php:585
 msgid ""
 "This conversion is optional: a thesaurus may remain made of items, for "
 "example to expose its concepts with the items in browse, search and facets. "
@@ -1478,12 +1500,12 @@ msgid ""
 "Without backup, the thesaurus is not converted."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:519
-#: src/Controller/Admin/ThesaurusController.php:521
+#: src/Controller/Admin/ThesaurusController.php:590
+#: src/Controller/Admin/ThesaurusController.php:592
 msgid "Convert concepts into items"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:520
+#: src/Controller/Admin/ThesaurusController.php:591
 msgid ""
 "The concepts of a thesaurus are converted back into items, in order to "
 "rollback a conversion. The ids and the values are kept, so the links remain "
@@ -1497,12 +1519,12 @@ msgid ""
 "removed too, so a backup of the database remains recommended."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:526
-#: src/Controller/Admin/ThesaurusController.php:528
+#: src/Controller/Admin/ThesaurusController.php:597
+#: src/Controller/Admin/ThesaurusController.php:599
 msgid "Fix the data of the concepts"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:527
+#: src/Controller/Admin/ThesaurusController.php:598
 msgid ""
 "The values filled with a concept via a custom vocab use the data type of the "
 "thesaurus, the template properties allow it, and the rows that reference a "
@@ -1510,132 +1532,132 @@ msgid ""
 "like when an item is deleted."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:551
+#: src/Controller/Admin/ThesaurusController.php:622
 msgid "Thesaurus to process"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:552
+#: src/Controller/Admin/ThesaurusController.php:623
 msgid ""
 "The task updates and removes data, so the thesaurus are selected explicitly."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:560
+#: src/Controller/Admin/ThesaurusController.php:631
 msgid "Select thesaurus…"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:585
+#: src/Controller/Admin/ThesaurusController.php:656
 msgid "Restore the assignments to item sets and sites"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:618
+#: src/Controller/Admin/ThesaurusController.php:689
 msgid ""
 "Migrating data types in background: the thesaurus data type is added to the "
 "templates using a thesaurus custom vocab ({link}job #{job_id}{link_end}, "
 "{link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:649
+#: src/Controller/Admin/ThesaurusController.php:720
 msgid ""
 "You may need to reload {link}this page{link_end} a second time to clean "
 "indexation of top concepts."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:690
+#: src/Controller/Admin/ThesaurusController.php:761
 msgid "Unallowed request."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:711
+#: src/Controller/Admin/ThesaurusController.php:782
 msgid ""
 "The file exceeds the maximum upload size allowed by the server ({size})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:722
+#: src/Controller/Admin/ThesaurusController.php:793
 msgid "Wrong request for file."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:742
+#: src/Controller/Admin/ThesaurusController.php:813
 msgid "A file or a URL is required."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:787
+#: src/Controller/Admin/ThesaurusController.php:858
 msgid "Wrong media type (\"{type}\") for file."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:793
-#: src/Controller/Admin/ThesaurusController.php:1429
+#: src/Controller/Admin/ThesaurusController.php:864
+#: src/Controller/Admin/ThesaurusController.php:1500
 msgid "The file is empty."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:802
+#: src/Controller/Admin/ThesaurusController.php:873
 msgid "Unable to convert the file."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:867
+#: src/Controller/Admin/ThesaurusController.php:938
 msgid "Convert first a file to get the flat list."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:910
+#: src/Controller/Admin/ThesaurusController.php:981
 msgid "The module Custom Vocab is required to create a custom vocabulary."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:918
+#: src/Controller/Admin/ThesaurusController.php:989
 msgid "There is no term to create the custom vocabulary."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:930
+#: src/Controller/Admin/ThesaurusController.php:1001
 msgid "Unable to create the custom vocabulary \"{label}\": {message}"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:937
+#: src/Controller/Admin/ThesaurusController.php:1008
 msgid "The custom vocabulary \"{label}\" was created with {count} terms."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:966
+#: src/Controller/Admin/ThesaurusController.php:1037
 msgid "The list is empty."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1013
+#: src/Controller/Admin/ThesaurusController.php:1084
 msgid ""
 "Structure saved and reindexed ({link}job #{job_id}{link_end}, {link_log}"
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1017
+#: src/Controller/Admin/ThesaurusController.php:1088
 msgid ""
 "Indexing structure in background. Do not display structure while indexing, "
 "else errors may occur ({link}job #{job_id}{link_end}, {link_log}"
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1460
+#: src/Controller/Admin/ThesaurusController.php:1531
 msgid "The thesaurus \"{title}\" is created."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1467
+#: src/Controller/Admin/ThesaurusController.php:1538
 msgid ""
 "Creation of thesaurus \"{title}\" with {total} lines started ({link}job "
 "#{job_id}{link_end}, {link_log}logs{link_end})"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1503
+#: src/Controller/Admin/ThesaurusController.php:1574
 msgid ""
 "Updating concepts in background ({link}job #{job_id}{link_end}, {link_log}"
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1614
+#: src/Controller/Admin/ThesaurusController.php:1685
 msgid "Unable to fetch the URL: {message}"
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1622
+#: src/Controller/Admin/ThesaurusController.php:1693
 msgid "Unable to fetch the URL (status {status})."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1631
+#: src/Controller/Admin/ThesaurusController.php:1702
 msgid "The fetched URL is empty."
 msgstr ""
 
-#: src/Controller/Admin/ThesaurusController.php:1679
+#: src/Controller/Admin/ThesaurusController.php:1750
 msgid "The php extension \"zlib\" is required to import a gzipped file."
 msgstr ""
 
