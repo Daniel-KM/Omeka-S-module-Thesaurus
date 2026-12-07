@@ -25,6 +25,18 @@ class Concept extends AbstractResource implements ValueAnnotatingInterface
         return 'Concept'; // @translate
     }
 
+    /**
+     * Group the data type with the core resources when the core merges the
+     * option groups, else in its own group, because the core replaced its
+     * group "Resource" by the one of the modules.
+     */
+    public function getOptgroupLabel()
+    {
+        return method_exists(\Omeka\View\Helper\DataType::class, 'mergeOptgroups')
+            ? 'Resource' // @translate
+            : 'Thesaurus'; // @translate
+    }
+
     public function getValidValueResources()
     {
         return [ConceptEntity::class];
