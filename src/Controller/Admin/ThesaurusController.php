@@ -714,14 +714,7 @@ class ThesaurusController extends ItemController
                 if (!empty($formData['jstree'])) {
                     $jstree = json_decode($formData['jstree'], true);
                     $form->setData($formData);
-                    $hasConcepts = (bool) $this->api()->search('concepts', ['scheme_id' => $item->id(), 'limit' => 1])->getTotalResults();
-                    if (!$hasConcepts) {
-                        // The structure of a thesaurus of items is stored in
-                        // the skos values, that the job does not update.
-                        $this->messenger()->addError(
-                            'The structure of a thesaurus made of items cannot be saved here: convert it into concepts, or edit the values skos:broader and skos:topConceptOf of the items.' // @translate
-                        );
-                    } elseif ($form->isValid() && is_array($jstree)) {
+                    if ($form->isValid() && is_array($jstree)) {
                         $this->updateThesaurusStructure($item, $jstree);
                         $message = new PsrMessage(
                             'You may need to reload {link}this page{link_end} a second time to clean indexation of top concepts.', // @translate

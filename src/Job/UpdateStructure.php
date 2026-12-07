@@ -200,6 +200,16 @@ class UpdateStructure extends AbstractJob
         // Store the current flat tree for comparaison.
         $this->flatTree = $thesaurus->flatTree();
 
+        // A thesaurus that is not converted stores its structure in the skos
+        // values of its items.
+        $schemeId = (int) $thesaurus->scheme()->id();
+        $hasConcepts = (bool) $this->entityManager->getConnection()
+            ->executeQuery('SELECT 1 FROM `concept` WHERE `scheme_id` = ? LIMIT 1', [$schemeId])
+            ->fetchOne();
+        if (!$hasConcepts) {
+            return $this->restructureItems($schemeId, array_diff_key($tree, $removed), $removed, $topConcepts);
+        }
+
         // First, remove relations for all removed concepts.
         $result = $this->removeConceptsFromThesaurus($thesaurus, $removed);
         if (!$result) {
@@ -494,6 +504,140 @@ DQL;
         // Is there remaining resources?
         $this->entityManager->flush();
 
+        return true;
+    }
+
+    /**
+     * Restructure a thesaurus of items via their skos values.
+     *
+     * The order of the siblings is the order of the values skos:narrower of the
+     * parent, and the order of the top concepts the one of the values
+     * skos:hasTopConcept of the scheme, so they are removed and inserted again
+     * in the new order when they change. The removed concepts are removed from
+     * the scheme only (skos:inScheme and skos:topConceptOf), not from Omeka.
+     *
+     * @param array $tree Ordered structure without the removed concepts, with
+     *   the keys "parent" and "children".
+     */
+    protected function restructureItems(int $schemeId, array $tree, array $removed, array $topConcepts): bool
+    {
+        $connection = $this->entityManager->getConnection();
+        $property = function (string $localName) use ($connection): int {
+            return (int) $connection->executeQuery(
+                "SELECT `property`.`id` FROM `property` INNER JOIN `vocabulary` ON `vocabulary`.`id` = `property`.`vocabulary_id` WHERE `vocabulary`.`namespace_uri` = 'http://www.w3.org/2004/02/skos/core#' AND `property`.`local_name` = ?",
+                [$localName]
+            )->fetchOne();
+        };
+        $inScheme = $property('inScheme');
+        $topConceptOf = $property('topConceptOf');
+        $hasTopConcept = $property('hasTopConcept');
+        $broader = $property('broader');
+        $narrower = $property('narrower');
+
+        $ids = array_merge(array_keys($tree), $removed, [$schemeId]);
+        $existingIds = array_flip(array_map('intval', $connection->executeQuery(
+            'SELECT `id` FROM `item` WHERE `id` IN (:ids)',
+            ['ids' => $ids],
+            ['ids' => \Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
+        )->fetchFirstColumn()));
+
+        // The modified resources, to update their date.
+        $touched = [];
+        $delete = function (int $resourceId, int $propertyId, array $valueResourceIds) use ($connection, &$touched): void {
+            if ($valueResourceIds) {
+                $touched[$resourceId] = $resourceId;
+                $connection->executeStatement(
+                    'DELETE FROM `value` WHERE `resource_id` = :resource AND `property_id` = :property AND `value_resource_id` IN (:values)',
+                    ['resource' => $resourceId, 'property' => $propertyId, 'values' => array_values($valueResourceIds)],
+                    ['values' => \Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
+                );
+            }
+        };
+        // The values are inserted in order, so their ids keep the order.
+        $insert = function (int $resourceId, int $propertyId, array $valueResourceIds) use ($connection, $existingIds, &$touched): void {
+            foreach ($valueResourceIds as $valueResourceId) {
+                $touched[$resourceId] = $resourceId;
+                // The table name "value" is a reserved word, so it is quoted.
+                if (isset($existingIds[$valueResourceId])) {
+                    $connection->executeStatement(
+                        "INSERT INTO `value` (`resource_id`, `property_id`, `value_resource_id`, `type`, `is_public`) VALUES (?, ?, ?, 'resource:item', 1)",
+                        [$resourceId, $propertyId, (int) $valueResourceId]
+                    );
+                }
+            }
+        };
+
+        $connection->beginTransaction();
+        try {
+            // The removed concepts leave the scheme.
+            foreach ($removed as $conceptId) {
+                $delete((int) $conceptId, $inScheme, [$schemeId]);
+                $delete((int) $conceptId, $topConceptOf, [$schemeId]);
+            }
+
+            // The top concepts of the scheme, in the new order.
+            $existingTops = [];
+            foreach ($this->flatTree as $conceptId => $element) {
+                if (empty($element['self']['parent'])) {
+                    $existingTops[] = (int) $conceptId;
+                }
+            }
+            $topConcepts = array_values(array_map('intval', $topConcepts));
+            if ($existingTops !== $topConcepts) {
+                $delete($schemeId, $hasTopConcept, array_unique(array_merge($existingTops, $topConcepts, $removed)));
+                $insert($schemeId, $hasTopConcept, $topConcepts);
+            }
+
+            foreach ($tree as $conceptId => $data) {
+                $conceptId = (int) $conceptId;
+                if (!isset($existingIds[$conceptId])) {
+                    continue;
+                }
+                $existing = $this->flatTree[$conceptId]['self'] ?? null;
+                $oldParent = $existing && !empty($existing['parent']) ? (int) $existing['parent'] : null;
+                $newParent = empty($data['parent']) ? null : (int) $data['parent'];
+
+                if (!$existing || $oldParent !== $newParent) {
+                    $delete($conceptId, $topConceptOf, [$schemeId]);
+                    $delete($conceptId, $broader, array_filter([$oldParent, $newParent]));
+                    $newParent
+                        ? $insert($conceptId, $broader, [$newParent])
+                        : $insert($conceptId, $topConceptOf, [$schemeId]);
+                    if (!$existing) {
+                        $delete($conceptId, $inScheme, [$schemeId]);
+                        $insert($conceptId, $inScheme, [$schemeId]);
+                    }
+                }
+
+                $oldChildren = array_values(array_map('intval', $existing['children'] ?? []));
+                $newChildren = array_values(array_map('intval', $data['children'] ?? []));
+                if ($oldChildren !== $newChildren) {
+                    $delete($conceptId, $narrower, array_unique(array_merge($oldChildren, $newChildren)));
+                    $insert($conceptId, $narrower, $newChildren);
+                }
+            }
+            if ($touched) {
+                $connection->executeStatement(
+                    'UPDATE `resource` SET `modified` = NOW() WHERE `id` IN (:ids)',
+                    ['ids' => array_values($touched)],
+                    ['ids' => \Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
+                );
+            }
+            $connection->commit();
+        } catch (\Throwable $e) {
+            $connection->rollBack();
+            $this->logger->err(
+                'The structure of the thesaurus #{item_id} cannot be saved: {message}', // @translate
+                ['item_id' => $schemeId, 'message' => $e->getMessage()]
+            );
+            return false;
+        }
+
+        // The values were updated without the api, so the cache of the tree is
+        // cleared. The search indexes are not updated: the modified date of the
+        // updated items allows to reindex them.
+        (new \Thesaurus\Stdlib\RelationsCache($connection))->clear([$schemeId]);
+        $this->entityManager->clear();
         return true;
     }
 }
