@@ -39,23 +39,88 @@ class ThesaurusController extends ItemController
         /** @var \Omeka\Api\Representation\ItemRepresentation $scheme */
         $scheme = $this->api()->read('items', ['id' => $id])->getContent();
 
-        $this->browse()->setDefaults('concepts');
-        $query = $this->params()->fromQuery();
-        $query['scheme_id'] = $id;
-        $query['sort_by'] ??= 'position';
-        $query['sort_order'] ??= 'asc';
-
-        $response = $this->api()->search('concepts', $query);
-        $this->paginator($response->getTotalResults());
+        // A thesaurus may be stored as concepts or kept as items.
+        $hasConcepts = (bool) $this->api()->search('concepts', ['scheme_id' => $id, 'limit' => 1])->getTotalResults();
+        if ($hasConcepts) {
+            $this->browse()->setDefaults('concepts');
+            $query = $this->params()->fromQuery();
+            $query['scheme_id'] = $id;
+            $query['sort_by'] ??= 'position';
+            $query['sort_order'] ??= 'asc';
+            $response = $this->api()->search('concepts', $query);
+            $this->paginator($response->getTotalResults());
+            $resources = $response->getContent();
+            $rows = array_map(fn ($concept) => [
+                'resource' => $concept,
+                'broader' => $concept->broader(),
+                'position' => $concept->position(),
+            ], $resources);
+        } else {
+            [$rows, $total] = $this->rowsOfItems($scheme);
+            $this->paginator($total);
+            $resources = array_column($rows, 'resource');
+        }
 
         $view = new ViewModel([
             'scheme' => $scheme,
             'item' => $scheme,
-            'concepts' => $response->getContent(),
-            'resources' => $response->getContent(),
+            'rows' => $rows,
+            'concepts' => $resources,
+            'resources' => $resources,
         ]);
         return $view
             ->setTemplate('thesaurus/admin/thesaurus/browse-concepts');
+    }
+
+    /**
+     * Get the rows of the current page of a thesaurus of items, in tree order.
+     *
+     * @return array The rows with keys "resource", "broader" and "position",
+     * and the total of concepts.
+     */
+    protected function rowsOfItems(ItemRepresentation $scheme): array
+    {
+        $flatTree = $this->thesaurus($scheme)->flatTree();
+
+        // The position is the rank of a concept among its siblings.
+        $positions = [];
+        $ranks = [];
+        foreach ($flatTree as $conceptId => $data) {
+            $parent = empty($data['self']['top']) ? (int) ($data['self']['parent'] ?? 0) : 0;
+            $positions[$conceptId] = $ranks[$parent] = ($ranks[$parent] ?? 0) + 1;
+        }
+
+        $perPage = (int) ($this->params()->fromQuery('per_page') ?: $this->settings()->get('pagination_per_page', 25));
+        $page = max(1, (int) $this->params()->fromQuery('page', 1));
+        $pageIds = array_slice(array_keys($flatTree), ($page - 1) * $perPage, $perPage);
+        $parentIds = [];
+        foreach ($pageIds as $conceptId) {
+            if (empty($flatTree[$conceptId]['self']['top']) && !empty($flatTree[$conceptId]['self']['parent'])) {
+                $parentIds[] = (int) $flatTree[$conceptId]['self']['parent'];
+            }
+        }
+
+        $items = [];
+        $ids = array_values(array_unique(array_merge($pageIds, $parentIds)));
+        if ($ids) {
+            foreach ($this->api()->search('items', ['id' => $ids])->getContent() as $item) {
+                $items[$item->id()] = $item;
+            }
+        }
+
+        $rows = [];
+        foreach ($pageIds as $conceptId) {
+            if (!isset($items[$conceptId])) {
+                continue;
+            }
+            $parentId = empty($flatTree[$conceptId]['self']['top']) ? (int) ($flatTree[$conceptId]['self']['parent'] ?? 0) : 0;
+            $rows[] = [
+                'resource' => $items[$conceptId],
+                'broader' => $items[$parentId] ?? null,
+                'position' => $positions[$conceptId],
+            ];
+        }
+        return [$rows, count($flatTree)];
     }
 
     public function showAction()
