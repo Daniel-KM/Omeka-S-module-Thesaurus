@@ -110,9 +110,13 @@ class Thesaurus implements DataTypeInterface, ValueAnnotatingInterface
 
     public function hydrate(array $valueObject, Value $value, AbstractEntityAdapter $adapter): void
     {
-        $adapter->getServiceLocator()
-            ->get('Omeka\DataTypeManager')
-            ->get('resource:concept')
+        // The terms of a thesaurus not converted into concepts are items.
+        $services = $adapter->getServiceLocator();
+        $resourceType = $services->get('Omeka\Connection')
+            ->executeQuery('SELECT `resource_type` FROM `resource` WHERE `id` = ?', [(int) $valueObject['value_resource_id']])
+            ->fetchOne();
+        $services->get('Omeka\DataTypeManager')
+            ->get($resourceType === \Omeka\Entity\Item::class ? 'resource:item' : 'resource:concept')
             ->hydrate($valueObject, $value, $adapter);
     }
 
