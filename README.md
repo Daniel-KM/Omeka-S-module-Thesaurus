@@ -166,8 +166,8 @@ are stored identically (no duplicates, reliable matching and truncation).
 - Custom vocabulary: create a custom vocab of type "terms". The terms can be the
   full path ("Europe :: France :: Paris"), the indented label, or the leaf label
   only.
-- Thesaurus: create the item set (skos:Collection), the scheme
-  (`skos:ConceptScheme`) and one item by concept (skos:Concept) with the
+- Thesaurus: create the item set, the scheme (`skos:ConceptScheme`) and one
+  item by concept (skos:Concept) with the
   broader/narrower relations and the positions. Optionally, the linked custom
   vocab (type "item set") can be created too.
 
