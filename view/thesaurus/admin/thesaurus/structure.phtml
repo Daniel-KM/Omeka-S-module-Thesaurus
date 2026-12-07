@@ -42,7 +42,8 @@ $this->htmlElement('body')->appendAttribute('class', 'thesaurus tree ' . ($form 
 <?= $this->formRow($form->get('form_csrf')) ?>
 
 <div id="page-actions">
-    <?= $this->cancelButton() ?>
+    <?php // The history may be the page itself after a saving, so the tree is linked. ?>
+    <?= $hyperlink($translate('Cancel'), $url('admin/thesaurus/id', ['id' => $item->id()]), ['class' => 'button']) ?>
     <button type="submit"><?= $translate('Save') ?></button>
 </div>
 
