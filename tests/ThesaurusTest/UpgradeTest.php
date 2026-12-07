@@ -164,4 +164,59 @@ class UpgradeTest extends AbstractHttpControllerTestCase
         $this->runUpgrade('3.4.27', '3.4.28');
         $this->assertSame($definition, $this->treeCacheDefinition());
     }
+
+    /**
+     * Create a thesaurus whose item set has the class skos:Collection.
+     *
+     * @return array The id of the item set and the id of the class.
+     */
+    protected function createThesaurusWithCollectionClass(string $name): array
+    {
+        $scheme = $this->createThesaurus($name, ['Europe', '- France']);
+        $itemSets = $scheme->itemSets();
+        $itemSetId = (int) reset($itemSets)->id();
+        $classId = (int) $this->getServiceLocator()->get('Common\EasyMeta')->resourceClassId('skos:Collection');
+        $this->connection()->executeStatement('UPDATE `resource` SET `resource_class_id` = ? WHERE `id` = ?', [$classId, $itemSetId]);
+        return [$itemSetId, $classId];
+    }
+
+    protected function resourceClassId(int $resourceId): ?int
+    {
+        $classId = $this->connection()->executeQuery('SELECT `resource_class_id` FROM `resource` WHERE `id` = ?', [$resourceId])->fetchOne();
+        return $classId ? (int) $classId : null;
+    }
+
+    public function testCollectionClassIsRemovedWhenUnused(): void
+    {
+        [$itemSetId] = $this->createThesaurusWithCollectionClass('Zz unused class');
+        $this->runUpgrade('3.4.29', '3.4.30');
+        $this->assertNull($this->resourceClassId($itemSetId));
+    }
+
+    public function testCollectionClassIsKeptWhenUsed(): void
+    {
+        [$itemSetId, $classId] = $this->createThesaurusWithCollectionClass('Zz used class');
+        $site = $this->api()->create('sites', [
+            'o:slug' => 'zz-thesaurus-class',
+            'o:title' => 'Zz thesaurus class',
+            'o:theme' => 'default',
+            'o:navigation' => [
+                ['type' => 'browse', 'data' => ['label' => 'Collections', 'query' => 'resource_class_id[]=' . $classId]],
+            ],
+        ])->getContent();
+        $this->createdResources[] = ['type' => 'sites', 'id' => $site->id()];
+
+        $this->runUpgrade('3.4.29', '3.4.30');
+
+        $this->assertSame($classId, $this->resourceClassId($itemSetId));
+    }
+
+    public function testCollectionClassOfOtherItemSetsIsKept(): void
+    {
+        $classId = (int) $this->getServiceLocator()->get('Common\EasyMeta')->resourceClassId('skos:Collection');
+        $itemSet = $this->api()->create('item_sets', ['o:resource_class' => ['o:id' => $classId]])->getContent();
+        $this->createdResources[] = ['type' => 'item_sets', 'id' => $itemSet->id()];
+        $this->runUpgrade('3.4.29', '3.4.30');
+        $this->assertSame($classId, $this->resourceClassId($itemSet->id()));
+    }
 }
