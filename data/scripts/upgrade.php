@@ -402,27 +402,6 @@ if (version_compare($oldVersion, '3.4.26', '<')) {
         }
     }
 
-    // The item set of a thesaurus is a standard one now, so the skos classes
-    // are useless. They are not removed automatically for now, because an
-    // item set may be used elsewhere, but they will be in a future version.
-    $sql = <<<'SQL'
-        SELECT COUNT(DISTINCT `resource`.`id`)
-        FROM `resource`
-        INNER JOIN `item_set` ON `item_set`.`id` = `resource`.`id`
-        INNER JOIN `resource_class` ON `resource_class`.`id` = `resource`.`resource_class_id`
-        INNER JOIN `vocabulary` ON `vocabulary`.`id` = `resource_class`.`vocabulary_id`
-        WHERE `vocabulary`.`prefix` = 'skos'
-            AND `resource_class`.`local_name` IN ('Collection', 'OrderedCollection')
-        SQL;
-    $totalCollections = (int) $connection->executeQuery($sql)->fetchOne();
-    if ($totalCollections) {
-        $message = new PsrMessage(
-            'The item set of a thesaurus is a standard one now, identified via the scheme it contains, not via a class. It is recommended to remove the classes "skos:Collection" and "skos:OrderedCollection" from the {count} item sets that use them, because they will be removed automatically in a future version.', // @translate
-            ['count' => $totalCollections]
-        );
-        $messenger->addWarning($message);
-    }
-
     // The relations between concepts use the data type "resource:concept" and
     // the scheme is selected among the thesaurus only.
     $this->updateThesaurusTemplates();
@@ -551,5 +530,133 @@ if (version_compare($oldVersion, '3.4.28', '<')) {
             ALTER TABLE `thesaurus_tree_cache`
             ADD CONSTRAINT `FK_74BD0F4965797862` FOREIGN KEY (`scheme_id`) REFERENCES `item` (`id`) ON DELETE CASCADE
             SQL);
+    }
+}
+
+if (version_compare($oldVersion, '3.4.30', '<')) {
+    // The item set of a thesaurus is identified via its scheme since 3.4.27,
+    // so the skos classes of the item sets with a scheme are removed, unless
+    // they are used in a navigation, a menu, a setting, a page, a search config
+    // or a theme.
+    $classes = $connection->executeQuery(<<<'SQL'
+        SELECT `resource_class`.`id`, CONCAT(`vocabulary`.`prefix`, ':', `resource_class`.`local_name`)
+        FROM `resource_class`
+        INNER JOIN `vocabulary` ON `vocabulary`.`id` = `resource_class`.`vocabulary_id`
+        WHERE `vocabulary`.`prefix` = 'skos'
+            AND `resource_class`.`local_name` IN ('Collection', 'OrderedCollection')
+        SQL)->fetchAllKeyValue();
+    $itemSetIds = $classes
+        ? $connection->executeQuery(
+            <<<'SQL'
+                SELECT `resource`.`id`, `resource`.`resource_class_id`
+                FROM `resource`
+                INNER JOIN `item_set` ON `item_set`.`id` = `resource`.`id`
+                WHERE `resource`.`resource_class_id` IN (:ids)
+                    AND EXISTS (
+                        SELECT 1
+                        FROM `item_item_set`
+                        INNER JOIN `resource` AS `scheme` ON `scheme`.`id` = `item_item_set`.`item_id`
+                        INNER JOIN `resource_class` ON `resource_class`.`id` = `scheme`.`resource_class_id`
+                        INNER JOIN `vocabulary` ON `vocabulary`.`id` = `resource_class`.`vocabulary_id`
+                        WHERE `item_item_set`.`item_set_id` = `resource`.`id`
+                            AND `vocabulary`.`prefix` = 'skos'
+                            AND `resource_class`.`local_name` = 'ConceptScheme'
+                    )
+                SQL,
+            ['ids' => array_keys($classes)],
+            ['ids' => \Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
+        )->fetchAllKeyValue()
+        : [];
+    // Class of each item set, to log the changes.
+    $itemSetClasses = $itemSetIds;
+    $itemSetIds = array_keys($itemSetIds);
+
+    if ($itemSetIds) {
+        // Texts that may contain a query or a term of the classes, by place.
+        $texts = [];
+        foreach ($connection->executeQuery('SELECT `slug`, `navigation` FROM `site`')->fetchAllKeyValue() as $slug => $navigation) {
+            $texts["site $slug: navigation"] = (string) $navigation;
+        }
+        foreach ($connection->executeQuery('SELECT `site`.`slug`, `site_setting`.`id`, `site_setting`.`value` FROM `site_setting` INNER JOIN `site` ON `site`.`id` = `site_setting`.`site_id`')->fetchAllNumeric() as [$slug, $id, $value]) {
+            $texts["site $slug: setting $id"] = (string) $value;
+        }
+        foreach ($connection->executeQuery('SELECT `id`, `value` FROM `setting`')->fetchAllKeyValue() as $id => $value) {
+            $texts["setting $id"] = (string) $value;
+        }
+        foreach ($connection->executeQuery('SELECT `site`.`slug`, `site_page`.`slug`, `site_page_block`.`data` FROM `site_page_block` INNER JOIN `site_page` ON `site_page`.`id` = `site_page_block`.`page_id` INNER JOIN `site` ON `site`.`id` = `site_page`.`site_id`')->fetchAllNumeric() as [$slug, $page, $data]) {
+            $texts["site $slug: page $page"] = (string) $data;
+        }
+        if ($connection->executeQuery("SHOW TABLES LIKE 'search_config'")->fetchOne()) {
+            foreach ($connection->executeQuery('SELECT `slug`, `settings` FROM `search_config`')->fetchAllKeyValue() as $slug => $value) {
+                $texts["search config $slug"] = (string) $value;
+            }
+        }
+
+        // A class is used via its term or via its id in a query, raw or json.
+        $patterns = [];
+        foreach ($classes as $id => $term) {
+            $patterns[] = '~(?<![\w:])' . preg_quote($term, '~') . '(?![\w-])~';
+            $patterns[] = '~resource_class_id(?:%5B%5D|\[\])?(?:=|"\s*:\s*\[?\s*"?)' . (int) $id . '(?!\d)~';
+        }
+        $isUsed = function (string $text) use ($patterns): bool {
+            foreach ($patterns as $pattern) {
+                if (preg_match($pattern, $text)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        $places = [];
+        foreach ($texts as $place => $text) {
+            if ($isUsed($text)) {
+                $places[] = $place;
+            }
+        }
+
+        // The templates of the themes of the sites may use the terms.
+        $themeManager = $services->get('Omeka\Site\ThemeManager');
+        foreach ($connection->executeQuery('SELECT DISTINCT `theme` FROM `site`')->fetchFirstColumn() as $themeId) {
+            $theme = $themeManager->getTheme($themeId);
+            $themePath = $theme ? $theme->getPath() : null;
+            if (!$themePath || !is_dir($themePath)) {
+                continue;
+            }
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($themePath, \FilesystemIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                if ($file->isFile()
+                    && in_array(strtolower($file->getExtension()), ['php', 'phtml', 'ini'], true)
+                    && $isUsed((string) file_get_contents($file->getPathname()))
+                ) {
+                    $places[] = 'theme file ' . substr($file->getPathname(), strlen(OMEKA_PATH) + 1);
+                }
+            }
+        }
+
+        if ($places) {
+            $message = new PsrMessage(
+                'The classes "skos:Collection" and "skos:OrderedCollection" of {count} item sets are kept, because they are used: {places}. Check these places, then remove the classes from the item sets.', // @translate
+                ['count' => count($itemSetIds), 'places' => implode('; ', $places)]
+            );
+            $messenger->addWarning($message);
+        } else {
+            $connection->executeStatement(
+                'UPDATE `resource` SET `resource_class_id` = NULL WHERE `id` IN (:ids)',
+                ['ids' => $itemSetIds],
+                ['ids' => \Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
+            );
+            $logger = $services->get('Omeka\Logger');
+            foreach ($itemSetClasses as $itemSetId => $classId) {
+                $logger->notice(
+                    'Thesaurus: the class {class} was removed from the item set #{item_set_id}.', // @translate
+                    ['class' => $classes[$classId] ?? $classId, 'item_set_id' => $itemSetId]
+                );
+            }
+            $message = new PsrMessage(
+                'The classes "skos:Collection" and "skos:OrderedCollection" were removed from {count} item sets of thesaurus, that are identified via their scheme: {item_set_ids}. The changes are logged.', // @translate
+                ['count' => count($itemSetIds), 'item_set_ids' => implode(', ', $itemSetIds)]
+            );
+            $messenger->addSuccess($message);
+        }
     }
 }
